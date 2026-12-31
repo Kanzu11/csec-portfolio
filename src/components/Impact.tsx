@@ -3,46 +3,46 @@ import SectionHead from "./SectionHead";
 
 const STATS = [
   {
-    label: "CONTINUITY",
+    label: "CONTINUITY // EST. 2014",
     value: 12,
     suffix: "",
     title: "Years of History",
-    body: "Unbroken student-led technical leadership at ASTU.",
+    body: "Unbroken student-led technical leadership at Adama Science and Technology University.",
     bronze: false,
   },
   {
-    label: "CURRENT COHORT",
+    label: "CURRENT COHORT // ASTU",
     value: 140,
     suffix: "+",
     title: "Active Members",
-    body: "Engineers, competitive programmers, and researchers active today.",
+    body: "Engineers, competitive programmers, security researchers, and designers building today.",
     bronze: false,
   },
   {
-    label: "CUMULATIVE REACH",
+    label: "CUMULATIVE REACH // ALUMNI",
     value: 500,
     suffix: "+",
     title: "Members Over the Years",
-    body: "Alumni and builders contributing across industry and academia.",
+    body: "Graduates and builders contributing across software industry, research, and startups.",
     bronze: true,
   },
 ];
 
 const PROOF = [
   {
-    label: "NATIONAL HOST",
-    title: "ETCPC Hosting",
-    body: "Organizing the Ethiopian Collegiate Programming Contest at ASTU.",
+    label: "NATIONAL HOST // VERIFIED",
+    title: "ETCPC Regional Host",
+    body: "Organizing the Ethiopian Collegiate Programming Contest at ASTU with student-run judging and systems.",
   },
   {
-    label: "GLOBAL STAGE",
+    label: "GLOBAL STAGE // ICPC",
     title: "ICPC Finalists",
-    body: "CSEC ASTU teams advancing to International Collegiate Programming Contest finals.",
+    body: "CSEC ASTU teams advancing along Ethiopia's pathway to International Collegiate Programming Contest finals.",
   },
   {
-    label: "APPLIED INNOVATION",
-    title: "Hackathon Achievements",
-    body: "Recognized student engineering teams across regional and national hackathons.",
+    label: "PODIUM FINISHES // PUBLIC",
+    title: "Hackathons & CTF Results",
+    body: "Recognized campus engineering teams including HackFest and 3rd place at the Ethio telecom CTF.",
   },
 ];
 
@@ -53,11 +53,11 @@ export default function Impact() {
         <SectionHead
           eyebrow="OUR IMPACT"
           title="Twelve Years in Numbers"
-          note="A sustained record of community growth, competitive excellence, and university-wide engineering delivery."
+          note="A sustained record of community growth, competitive rigor, and university-wide engineering delivery."
         />
         <div className="stat-grid">
           {STATS.map((stat, i) => (
-            <article className="stat-card" key={stat.label} data-reveal data-reveal-delay={i * 90}>
+            <article className="stat-card" key={stat.label} data-reveal data-reveal-delay={i * 80}>
               <p className="card-label">{stat.label}</p>
               <p className={`stat-value${stat.bronze ? " is-bronze" : ""}`}>
                 <CountUp value={stat.value} suffix={stat.suffix} />
@@ -69,7 +69,7 @@ export default function Impact() {
         </div>
         <div className="proof-grid">
           {PROOF.map((item, i) => (
-            <article className="proof-item" key={item.label} data-reveal data-reveal-delay={i * 90}>
+            <article className="proof-item" key={item.label} data-reveal data-reveal-delay={i * 80}>
               <p className="card-label">{item.label}</p>
               <h3>{item.title}</h3>
               <p className="card-body">{item.body}</p>

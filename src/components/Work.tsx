@@ -1,33 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SectionHead from "./SectionHead";
-
-const DIVISIONS = [
-  {
-    name: "Software Development",
-    responsibilities:
-      "Architects and maintains campus web applications, design systems, and open-source club repositories.",
-    activities: "Code review clinics, UI/UX workshops, and team-based semester build sprints.",
-    contribution: "Delivered colleges.astu.edu.et and student-facing campus tooling.",
-  },
-  {
-    name: "Competitive Programming",
-    responsibilities:
-      "Trains ASTU contest teams in algorithms, data structures, and problem-solving under time pressure.",
-    activities: "Weekly algorithm clinics, mock ICPC qualifiers, and national contest preparation.",
-    contribution: "ETCPC hosting and ICPC finalist teams trained at ASTU.",
-  },
-  {
-    name: "Cybersecurity & AI",
-    responsibilities:
-      "Explores secure systems, applied machine learning, and responsible use of AI in student projects.",
-    activities: "Capture-the-flag practice, security reviews, and applied AI study sessions.",
-    contribution: "Security-aware builders across every club project and contest team.",
-  },
-];
+import { DIVISIONS } from "../data/content";
+import {
+  PROJECTS_STORAGE_KEY,
+  getPublicProjects,
+  type ClubProject,
+} from "../data/projects";
 
 export default function Work() {
   const [active, setActive] = useState(0);
+  const [projects, setProjects] = useState<ClubProject[]>(() => getPublicProjects());
+
+  useEffect(() => {
+    const refresh = () => setProjects(getPublicProjects());
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === PROJECTS_STORAGE_KEY) refresh();
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+
   const division = DIVISIONS[active];
+  const featured = projects.find((p) => p.featured) ?? projects[0];
+  const rest = projects.filter((p) => p.id !== featured?.id).slice(0, 2);
 
   return (
     <section className="section" id="work">
@@ -35,95 +34,127 @@ export default function Work() {
         <SectionHead
           eyebrow="OUR WORK"
           title="Our Work & Divisions"
-          note="Real software engineered by CSEC ASTU members, supported by specialized technical divisions."
+          note="Real software engineered by CSEC ASTU members across five specialized technical divisions."
         />
 
-        <article className="featured-card" data-reveal>
-          <span className="photo-frame featured-photo">
-            <img
-              src="/images/club-session.jpg"
-              alt="CSEC ASTU members gathered for a club session on campus"
-              width={1280}
-              height={960}
-              style={{ objectPosition: "58% 42%" }}
-              loading="lazy"
-              decoding="async"
-            />
-          </span>
-          <div className="featured-copy">
-            <p className="badge-row">
-              <span className="badge">FEATURED PROJECT</span>
-              <span className="badge-mono">LIVE UNIVERSITY PLATFORM</span>
-            </p>
-            <h3>colleges.astu.edu.et</h3>
-            <p className="card-body">
-              Problem &amp; Solution: Academic departments needed a unified digital directory;
-              CSEC ASTU engineered a fast, accessible web portal serving university colleges and
-              students.
-            </p>
-            <p className="mono-line">STACK: TypeScript • React &amp; Next.js • University Infrastructure</p>
-            <p className="mono-line">CONTRIBUTORS: CSEC ASTU Development Division</p>
-            <p className="featured-links">
-              <a href="https://colleges.astu.edu.et" target="_blank" rel="noreferrer">
-                Visit Live Project <span className="btn-arrow" aria-hidden="true">↗</span>
-              </a>
-              <span className="repo-placeholder">
-                Repository (Placeholder) <span aria-hidden="true">&lt;/&gt;</span>
-              </span>
-            </p>
-          </div>
-        </article>
+        {featured && (
+          <article className="featured-card" data-reveal>
+            <span className="photo-frame featured-photo">
+              <img
+                src={featured.image || "/images/club-session.jpg"}
+                alt={`${featured.title} built by CSEC ASTU`}
+                width={1280}
+                height={960}
+                style={{ objectPosition: "58% 42%" }}
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <div className="featured-copy">
+              <p className="badge-row">
+                <span className="badge">FEATURED PROJECT</span>
+                <span className="badge-mono">{featured.status}</span>
+              </p>
+              <h3>{featured.title}</h3>
+              <p className="card-body">{featured.summary}</p>
+              <div className="project-stack-row">
+                {featured.stack.map((tag) => (
+                  <span className="stack-pill" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <p className="mono-line">
+                DIVISION // {featured.division.toUpperCase()}
+              </p>
+              <p className="featured-links">
+                {featured.href && (
+                  <a href={featured.href} target="_blank" rel="noreferrer">
+                    {featured.linkLabel || "Visit Live Project"}{" "}
+                    <span className="btn-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                )}
+                <a href="#/work">
+                  Explore all {projects.length} projects{" "}
+                  <span className="btn-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </p>
+            </div>
+          </article>
+        )}
 
-        <div className="project-grid">
-          <article className="project-card" data-reveal data-reveal-delay={0}>
-            <p className="card-label">COMPETITIVE TOOLS (PLACEHOLDER)</p>
-            <h3>Contest Training &amp; Judge Tracker</h3>
-            <p className="card-body">
-              [Placeholder] Internal problem-set tracker supporting weekly algorithmic clinics
-              and mock ICPC qualifiers.
-            </p>
-            <p className="project-foot">
-              <span>Python • PostgreSQL • Docker</span>
-              <span>Repository &lt;/&gt;</span>
-            </p>
-          </article>
-          <article className="project-card" data-reveal data-reveal-delay={90}>
-            <p className="card-label">OPEN SOURCE (PLACEHOLDER)</p>
-            <h3>ASTU Student Resource Archive</h3>
-            <p className="card-body">
-              [Placeholder] Curated open-source engineering guides, lab templates, and onboarding
-              materials for new cohorts.
-            </p>
-            <p className="project-foot">
-              <span>TypeScript • Vite • Markdown</span>
-              <span>Repository &lt;/&gt;</span>
-            </p>
-          </article>
-        </div>
+        {rest.length > 0 && (
+          <div className="project-grid">
+            {rest.map((project, i) => (
+              <article
+                className="project-card"
+                key={project.id}
+                data-reveal
+                data-reveal-delay={i * 80}
+              >
+                <p className="card-label">
+                  {project.status} // {project.division.toUpperCase()}
+                </p>
+                <h3>{project.title}</h3>
+                <p className="card-body">{project.summary}</p>
+                <div className="project-stack-row">
+                  {project.stack.map((tag) => (
+                    <span className="stack-pill" key={tag}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="project-foot-wrap">
+                  <p className="project-foot">
+                    <span>CSEC ASTU Member Build</span>
+                    {project.href ? (
+                      <a href={project.href} target="_blank" rel="noreferrer">
+                        {project.linkLabel || "Open ↗"}
+                      </a>
+                    ) : (
+                      <a href="#/work">View directory →</a>
+                    )}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
 
         <div className="division-explorer" data-reveal>
-          <p className="card-label">DIVISION EXPLORER</p>
-          <div className="division-tabs" role="tablist" aria-label="Divisions">
+          <div className="division-explorer-head">
+            <p className="card-label" style={{ margin: 0 }}>
+              DIVISION EXPLORER // ALL {DIVISIONS.length} DIVISIONS
+            </p>
+            <a className="events-manage-link" href="#/work">
+              View full division directory →
+            </a>
+          </div>
+          <div className="division-tabs" role="tablist" aria-label="Technical divisions">
             {DIVISIONS.map((item, i) => (
               <button
-                key={item.name}
+                key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={i === active}
                 className={i === active ? "is-active" : ""}
                 onClick={() => setActive(i)}
               >
-                {item.name}
+                {item.title}
               </button>
             ))}
           </div>
-          <div className="division-panel" key={division.name} role="tabpanel">
+          <div className="division-panel" key={division.id} role="tabpanel">
             <div>
               <p className="card-label">RESPONSIBILITIES</p>
               <p className="card-body">{division.responsibilities}</p>
             </div>
             <div>
-              <p className="card-label">ACTIVITIES</p>
+              <p className="card-label">WEEKLY ACTIVITIES</p>
               <p className="card-body">{division.activities}</p>
             </div>
             <div>

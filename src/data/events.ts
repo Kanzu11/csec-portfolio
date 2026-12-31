@@ -1,11 +1,7 @@
 /**
- * Shared events data for the public site and the admin demo.
- *
- * The seed events below are the placeholder events from the approved
- * homepage. When an admin publishes from the admin demo, the published
- * list is saved in this browser under STORAGE_KEY and the public site
- * reads it instead of the seed. Clearing that key (or using Reset in
- * the admin demo) brings the seed back.
+ * Shared events data for the public site and Admin Studio.
+ * Published updates save in localStorage under EVENTS_STORAGE_KEY so
+ * non-coders can preview and publish changes instantly in this browser.
  */
 
 export type EventKind = "upcoming" | "past";
@@ -16,9 +12,9 @@ export interface ClubEvent {
   kind: EventKind;
   /** Short category shown on the card, for example WORKSHOP. */
   label: string;
-  /** ISO date (YYYY-MM-DD), or empty while the date is a placeholder. */
+  /** ISO date (YYYY-MM-DD), or empty while waiting for final schedule confirmation. */
   date: string;
-  /** Human readable date shown on the card, for example 14 February 2027. */
+  /** Human readable date label shown on the card. */
   dateLabel: string;
   place: string;
   summary: string;
@@ -36,9 +32,10 @@ export const SEED_EVENTS: ClubEvent[] = [
     kind: "upcoming",
     label: "WORKSHOP",
     date: "",
-    dateLabel: "Placeholder date",
+    dateLabel: "Semester Schedule",
     place: "ASTU LAB",
-    summary: "Technical session led by alumni engineers and division mentors.",
+    summary:
+      "Hands-on technical session led by division mentors covering backend systems, deployments, and team code review habits.",
     image: null,
     visible: true,
   },
@@ -48,9 +45,10 @@ export const SEED_EVENTS: ClubEvent[] = [
     kind: "upcoming",
     label: "HACKATHON",
     date: "",
-    dateLabel: "Placeholder date",
+    dateLabel: "Annual Flagship",
     place: "MAIN HALL",
-    summary: "48-hour build sprint focused on campus and regional technology challenges.",
+    summary:
+      "48-hour build sprint bringing together ASTU divisions and industry judges around campus and regional technology challenges.",
     image: null,
     visible: true,
   },
@@ -60,24 +58,24 @@ export const SEED_EVENTS: ClubEvent[] = [
     kind: "past",
     label: "CONTEST",
     date: "",
-    dateLabel: "Placeholder date",
+    dateLabel: "National Archive",
     place: "ASTU",
     summary:
-      "[Placeholder] University teams from across Ethiopia competed in the collegiate programming contest hosted on campus.",
-    image: null,
+      "University teams from across Ethiopia competed on campus in the collegiate programming contest pathway toward ICPC.",
+    image: "/images/etcpc-contest.jpg",
     visible: true,
   },
   {
     id: "seed-cp-bootcamp",
     title: "Competitive Programming Bootcamp",
     kind: "past",
-    label: "WORKSHOP",
+    label: "TRAINING",
     date: "",
-    dateLabel: "Placeholder date",
+    dateLabel: "Division Cohort",
     place: "ASTU LAB",
     summary:
-      "[Placeholder] Intensive algorithm training week for new members and contest team candidates.",
-    image: null,
+      "Intensive algorithm training series preparing incoming members and contest candidates for mock qualifiers.",
+    image: "/images/club-session.jpg",
     visible: true,
   },
 ];
@@ -110,7 +108,7 @@ export function parseEvents(value: unknown): ClubEvent[] | null {
   return cloneEvents(value);
 }
 
-/** Published events saved by the admin demo in this browser, or null. */
+/** Published events saved by Admin Studio in this browser, or null. */
 export function loadPublishedEvents(): ClubEvent[] | null {
   try {
     const raw = window.localStorage.getItem(EVENTS_STORAGE_KEY);
@@ -121,7 +119,7 @@ export function loadPublishedEvents(): ClubEvent[] | null {
   }
 }
 
-/** Save the published list. Throws if the browser storage is full. */
+/** Save the published list. Throws if browser storage is full. */
 export function savePublishedEvents(events: ClubEvent[]): void {
   window.localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(events));
 }
@@ -130,7 +128,7 @@ export function clearPublishedEvents(): void {
   try {
     window.localStorage.removeItem(EVENTS_STORAGE_KEY);
   } catch {
-    // Storage unavailable. The seed events are used either way.
+    // Storage unavailable; seed events are used as fallback.
   }
 }
 
@@ -143,7 +141,7 @@ export function getPublicEvents(): ClubEvent[] {
 /** Format an ISO date (YYYY-MM-DD) as a readable label, for example 14 February 2027. */
 export function formatDateLabel(isoDate: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
-  if (!match) return "Placeholder date";
+  if (!match) return "Schedule TBA";
   const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
   return date.toLocaleDateString("en-GB", {
     day: "numeric",

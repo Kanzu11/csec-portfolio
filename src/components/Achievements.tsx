@@ -1,48 +1,57 @@
+import { useState } from "react";
 import SectionHead from "./SectionHead";
-
-const ITEMS = [
-  {
-    title: "ETCPC Hosting",
-    body: "Hosted the Ethiopian Collegiate Programming Contest (ETCPC) at ASTU, bringing together university teams nationwide.",
-  },
-  {
-    title: "ICPC Finalists",
-    body: "Trained ASTU student teams who qualified for and competed in International Collegiate Programming Contest (ICPC) finals.",
-  },
-  {
-    title: "Hackathon Achievements",
-    body: "[Placeholder] Verified podium placements and engineering awards across regional hackathons.",
-  },
-];
+import { ACHIEVEMENTS } from "../data/content";
 
 export default function Achievements() {
+  const [active, setActive] = useState(0);
+  const current = ACHIEVEMENTS[active];
+
   return (
     <section className="section" id="achievements">
       <div className="container">
-        <SectionHead eyebrow="OUR ACHIEVEMENTS" title="Credibility Earned Through Rigor" />
+        <SectionHead
+          eyebrow="OUR ACHIEVEMENTS"
+          title="Credibility Earned Through Rigor"
+          note="Select a milestone to inspect the verified track record and corresponding campus proof."
+        />
         <div className="achievements-grid">
-          <div className="achievement-list">
-            {ITEMS.map((item, i) => (
-              <article className={`achievement-item${i === 0 ? " is-first" : ""}`} key={item.title} data-reveal data-reveal-delay={i * 90}>
+          <div className="achievement-list" role="tablist" aria-label="Club achievements">
+            {ACHIEVEMENTS.map((item, i) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                className={`achievement-item${i === active ? " is-active" : ""}`}
+                key={item.id}
+                data-reveal
+                data-reveal-delay={i * 70}
+                onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+              >
+                <p className="achievement-meta">{item.tag}</p>
                 <h3>{item.title}</h3>
-                <p className="card-body">{item.body}</p>
-              </article>
+                <p className="achievement-sub">{item.subtitle}</p>
+                <p className="card-body">{item.summary}</p>
+              </button>
             ))}
           </div>
-          <figure className="photo-figure" data-reveal>
-            <span className="photo-frame">
-              <img
-                src="/images/etcpc-contest.jpg"
-                alt="University teams competing at workstations in the ETCPC contest hall at ASTU"
-                width={960}
-                height={720}
-                style={{ objectPosition: "50% 45%" }}
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-            <figcaption>Programming contest hall at ASTU</figcaption>
-          </figure>
+
+          <div className="achievements-media" data-reveal>
+            <figure className="photo-figure">
+              <span className="photo-frame">
+                <img
+                  key={current.image}
+                  className="achievement-photo"
+                  src={current.image}
+                  alt={current.alt}
+                  style={{ objectPosition: current.position }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <figcaption>{current.caption}</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
