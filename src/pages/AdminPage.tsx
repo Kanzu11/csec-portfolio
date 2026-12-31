@@ -2,6 +2,8 @@ import { useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "rea
 import EventCard from "../components/EventCard";
 import ProjectCard from "../components/ProjectCard";
 import CsecLogo from "../components/CsecLogo";
+import { DivisionMotionIcon } from "../components/MotionIcons";
+import { useTabGlider } from "../hooks/useTabGlider";
 import { DIVISIONS } from "../data/content";
 import {
   SEED_EVENTS,
@@ -157,6 +159,8 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const importEventsRef = useRef<HTMLInputElement>(null);
   const importProjectsRef = useRef<HTMLInputElement>(null);
+  const studioTabsRef = useRef<HTMLDivElement>(null);
+  useTabGlider(studioTabsRef, `${signedIn}-${tab}-${eventsDraft.length}-${projectsDraft.length}`);
 
   const eventsDirty = useMemo(
     () => JSON.stringify(eventsDraft) !== eventsPubJson,
@@ -542,7 +546,8 @@ export default function AdminPage() {
             previews and 1-click publishing.
           </p>
 
-          <div className="admin-studio-tabs" role="tablist" aria-label="Admin content sections">
+          <div ref={studioTabsRef} className="admin-studio-tabs has-glider" role="tablist" aria-label="Admin content sections">
+            <span className="tab-glider-line" aria-hidden="true" />
             <button
               type="button"
               role="tab"
@@ -957,7 +962,10 @@ export default function AdminPage() {
                     key={project.id}
                   >
                     <span className="admin-thumb admin-thumb-empty" aria-hidden="true">
-                      {project.division.slice(0, 4).toUpperCase()}
+                      <DivisionMotionIcon
+                        id={DIVISIONS.find((d) => d.title === project.division)?.id ?? "development"}
+                        size={26}
+                      />
                     </span>
                     <div className="admin-item-copy">
                       <h3>{project.title}</h3>

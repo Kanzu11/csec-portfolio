@@ -148,7 +148,7 @@ export default function PartnerPage() {
       <section className="section">
         <div className="container">
           <div className="visit-grid">
-            <figure className="photo-figure" data-reveal>
+            <figure className="photo-figure" data-reveal="curtain">
               <span className="photo-frame">
                 <img
                   src="/images/club-group.jpg"

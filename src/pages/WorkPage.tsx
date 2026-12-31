@@ -166,8 +166,8 @@ export default function WorkPage() {
           </div>
 
           <div className="project-grid project-grid-page">
-            {filteredProjects.map((project, i) => (
-              <div key={project.id} data-reveal data-reveal-delay={(i % 2) * 70}>
+            {filteredProjects.map((project) => (
+              <div key={project.id}>
                 <ProjectCard project={project} />
               </div>
             ))}

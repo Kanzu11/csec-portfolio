@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SectionHead from "./SectionHead";
 import EventCard from "./EventCard";
 import {
@@ -7,10 +7,13 @@ import {
   type ClubEvent,
   type EventKind,
 } from "../data/events";
+import { useTabGlider } from "../hooks/useTabGlider";
 
 export default function Events() {
   const [tab, setTab] = useState<EventKind>("upcoming");
   const [all, setAll] = useState<ClubEvent[]>(() => getPublicEvents());
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useTabGlider(tabsRef, `${tab}-${all.length}`);
 
   useEffect(() => {
     const refresh = () => setAll(getPublicEvents());
@@ -38,7 +41,7 @@ export default function Events() {
           note="Technical clinics, national programming contests, and open engineering workshops hosted on campus in Adama."
         />
         <div className="events-grid">
-          <figure className="photo-figure" data-reveal>
+          <figure className="photo-figure" data-reveal="curtain">
             <span className="photo-frame">
               <img
                 src="/images/club-group.jpg"
@@ -55,7 +58,8 @@ export default function Events() {
 
           <div data-reveal>
             <div className="event-tabs-row">
-              <div className="event-tabs" role="tablist" aria-label="Events">
+              <div ref={tabsRef} className="event-tabs has-glider" role="tablist" aria-label="Events">
+                <span className="tab-glider-pill" aria-hidden="true" />
                 <button
                   type="button"
                   role="tab"

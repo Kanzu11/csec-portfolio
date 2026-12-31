@@ -21,7 +21,7 @@ Typography:
 - **Body / UI**: `Inter` (400 / 500 / 600 / 700 / 800)
 - **Labels / Technical Meta**: `IBM Plex Mono` (400 / 500 / 600)
 
-Includes an editorial **light / dark surface toggle** (`#F2EFE8` ↔ `#171715`) persisted in `localStorage`, native CSS View Transitions, scroll-spy chapter ticker, subtle fade-rise reveals, count-up metrics, interactive hero code pillars, connected 2014–2026 legacy timeline, and a keyboard-navigable **Quick Index** (`Ctrl+K` / `Cmd+K`). All motion respects `prefers-reduced-motion`.
+Includes an editorial **light / dark surface toggle** (`#F2EFE8` ↔ `#171715`) persisted in `localStorage`, the official stacked **`CSEC / ASTU` animated SVG emblem** (stroke-draw entrance + bronze glint pass + header/footer/favicon integration), bespoke **animated SVG motion icons** across metrics, proofs, divisions, and partnership tracks, **gliding tab indicators**, curtain clip-path photo reveals, scroll-spy chapter ticker, interactive hero code pillars with pointer parallax, connected 2014–2026 legacy timeline, and a keyboard-navigable **Quick Index** (`Ctrl+K` / `Cmd+K`). All motion respects `prefers-reduced-motion`.
 
 ## Pages & Routing
 

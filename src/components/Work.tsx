@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SectionHead from "./SectionHead";
 import { DIVISIONS } from "../data/content";
 import {
@@ -7,10 +7,13 @@ import {
   type ClubProject,
 } from "../data/projects";
 import { DivisionMotionIcon, LiveBeacon } from "./MotionIcons";
+import { useTabGlider } from "../hooks/useTabGlider";
 
 export default function Work() {
   const [active, setActive] = useState(0);
   const [projects, setProjects] = useState<ClubProject[]>(() => getPublicProjects());
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useTabGlider(tabsRef, active);
 
   useEffect(() => {
     const refresh = () => setProjects(getPublicProjects());
@@ -138,7 +141,8 @@ export default function Work() {
               Explore full directory →
             </a>
           </div>
-          <div className="division-tabs" role="tablist" aria-label="Technical divisions">
+          <div ref={tabsRef} className="division-tabs has-glider" role="tablist" aria-label="Technical divisions">
+            <span className="tab-glider-line" aria-hidden="true" />
             {DIVISIONS.map((item, i) => (
               <button
                 key={item.id}
