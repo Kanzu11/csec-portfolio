@@ -5,6 +5,7 @@ import { pinoHttp } from "pino-http";
 import type { PrismaClient } from "./generated/prisma/client.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 import { eventsRouters } from "./modules/events/events.routes.js";
+import { projectsRouters } from "./modules/projects/projects.routes.js";
 import { healthRouter } from "./routes/health.js";
 
 type AppOptions = {
@@ -33,6 +34,10 @@ export function createApp({ checkDb, logLevel = "info", db, requireAuth }: AppOp
     const events = eventsRouters(db);
     app.use("/api/v1/events", events.publicRouter);
     if (requireAuth) app.use("/api/v1/admin/events", requireAuth, events.adminRouter);
+
+    const projects = projectsRouters(db);
+    app.use("/api/v1/projects", projects.publicRouter);
+    if (requireAuth) app.use("/api/v1/admin/projects", requireAuth, projects.adminRouter);
   }
 
   app.use(notFound);

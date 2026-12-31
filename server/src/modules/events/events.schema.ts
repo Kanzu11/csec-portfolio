@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const kind = z.enum(["upcoming", "past"]);
-const image = z
+export const image = z
   .string()
   .max(500)
   .refine((v) => v.startsWith("https://") || /^\/images\/[\w.-]+$/.test(v), "must be an HTTPS URL or /images/ path")
