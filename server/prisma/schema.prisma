@@ -6,3 +6,88 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  role         String    @default("officer")
+  isActive     Boolean   @default(true) @map("is_active")
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  sessions     Session[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Event {
+  id          String    @id @default(cuid())
+  title       String
+  kind        String
+  label       String
+  date        DateTime? @db.Date
+  dateLabel   String    @map("date_label")
+  place       String    @default("")
+  summary     String    @default("")
+  imageUrl    String?   @map("image_url")
+  visible     Boolean   @default(true)
+  sortOrder   Int       @default(0) @map("sort_order")
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+  draft       Json?
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([visible, sortOrder])
+  @@map("events")
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  title       String
+  division    String
+  status      String
+  summary     String    @default("")
+  stack       String[]  @default([])
+  href        String?
+  linkLabel   String?   @map("link_label")
+  featured    Boolean   @default(false)
+  imageUrl    String?   @map("image_url")
+  visible     Boolean   @default(true)
+  sortOrder   Int       @default(0) @map("sort_order")
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+  draft       Json?
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([visible, featured, sortOrder])
+  @@map("projects")
+}
+
+model Inquiry {
+  id            String    @id @default(cuid())
+  name          String
+  organization  String
+  email         String?
+  interest      String
+  note          String    @default("")
+  status        String    @default("new")
+  internalNotes String    @default("") @map("internal_notes")
+  notifiedAt    DateTime? @map("notified_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@map("inquiries")
+}
