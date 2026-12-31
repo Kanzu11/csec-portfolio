@@ -9,6 +9,7 @@ import Work from "./components/Work";
 import Events from "./components/Events";
 import Partner from "./components/Partner";
 import Footer from "./components/Footer";
+import QuickIndex from "./components/QuickIndex";
 import WorkPage from "./pages/WorkPage";
 import PartnerPage from "./pages/PartnerPage";
 import AdminPage from "./pages/AdminPage";
@@ -80,7 +81,8 @@ function runWithViewTransition(update: () => void) {
 export default function App() {
   const [route, setRoute] = useState<Route>(() => parseHash().route);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const { theme } = useTheme();
+  const [indexOpen, setIndexOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
   const activeSection = useActiveSection(route === "home");
 
   useReveal(route);
@@ -98,6 +100,7 @@ export default function App() {
       const applyRoute = () => {
         setRoute(next.route);
         setDialogOpen(false);
+        setIndexOpen(false);
       };
       if (next.anchor) {
         applyRoute();
@@ -111,15 +114,55 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
+  // Global Ctrl/Cmd+K shortcut for the Editorial Quick-Index palette.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setIndexOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   useEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
   }, []);
 
+  const navigateHash = (hash: string) => {
+    if (window.location.hash === hash) {
+      if (hash.startsWith("#/")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (hash.length > 1) {
+        scrollToAnchor(hash.slice(1), true);
+      }
+      return;
+    }
+    window.location.hash = hash;
+  };
+
+  const openInquiryFromIndex = () => {
+    if (route === "home") {
+      setDialogOpen(true);
+    } else {
+      window.location.hash = "#/partner";
+    }
+  };
+
   return (
-    <div className="app-shell" data-theme-active={theme} data-chapter={activeSection.activeId}>
-      <Header route={route} />
+    <div className="app-shell">
+      <Header
+        route={route}
+        activeSectionId={activeSection.activeId}
+        activeChapterLabel={activeSection.activeLabel}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenIndex={() => setIndexOpen(true)}
+      />
+
       <div className="page-stage" key={route}>
         {route === "home" && (
           <>
@@ -158,6 +201,13 @@ export default function App() {
           </>
         )}
       </div>
+
+      <QuickIndex
+        open={indexOpen}
+        onClose={() => setIndexOpen(false)}
+        onNavigate={navigateHash}
+        onOpenInquiry={openInquiryFromIndex}
+      />
     </div>
   );
 }
