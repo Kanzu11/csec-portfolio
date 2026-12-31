@@ -1,19 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import SectionHead from "./SectionHead";
-import { DIVISIONS } from "../data/content";
+import DivisionAccordion from "./DivisionAccordion";
 import {
   PROJECTS_STORAGE_KEY,
   getPublicProjects,
   type ClubProject,
 } from "../data/projects";
-import { DivisionMotionIcon, LiveBeacon } from "./MotionIcons";
-import { useTabGlider } from "../hooks/useTabGlider";
+import { LiveBeacon } from "./MotionIcons";
 
 export default function Work() {
-  const [active, setActive] = useState(0);
   const [projects, setProjects] = useState<ClubProject[]>(() => getPublicProjects());
-  const tabsRef = useRef<HTMLDivElement>(null);
-  useTabGlider(tabsRef, active);
 
   useEffect(() => {
     const refresh = () => setProjects(getPublicProjects());
@@ -28,7 +24,6 @@ export default function Work() {
     };
   }, []);
 
-  const division = DIVISIONS[active];
   const featured = projects.find((p) => p.featured) ?? projects[0];
   const rest = projects.filter((p) => p.id !== featured?.id).slice(0, 2);
 
@@ -141,41 +136,7 @@ export default function Work() {
               Explore full directory →
             </a>
           </div>
-          <div ref={tabsRef} className="division-tabs has-glider" role="tablist" aria-label="Technical divisions">
-            <span className="tab-glider-line" aria-hidden="true" />
-            {DIVISIONS.map((item, i) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                className={i === active ? "is-active" : ""}
-                onClick={() => setActive(i)}
-              >
-                <DivisionMotionIcon id={item.id} size={17} />
-                <span>{item.title}</span>
-              </button>
-            ))}
-          </div>
-          <div className="division-panel" key={division.id} role="tabpanel">
-            <div className="division-panel-intro">
-              <span className="motion-icon-badge">
-                <DivisionMotionIcon id={division.id} size={22} />
-              </span>
-              <div>
-                <p className="card-label" style={{ marginBottom: "6px" }}>RESPONSIBILITIES</p>
-                <p className="card-body" style={{ marginTop: 0 }}>{division.responsibilities}</p>
-              </div>
-            </div>
-            <div>
-              <p className="card-label">WEEKLY ACTIVITIES</p>
-              <p className="card-body">{division.activities}</p>
-            </div>
-            <div>
-              <p className="card-label">KEY CONTRIBUTION</p>
-              <p className="card-body">{division.contribution}</p>
-            </div>
-          </div>
+          <DivisionAccordion />
         </div>
       </div>
     </section>

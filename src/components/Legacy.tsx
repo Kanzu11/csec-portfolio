@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import SectionHead from "./SectionHead";
 
 type Era = {
@@ -91,21 +91,64 @@ const ERAS: Era[] = [
 
 export default function Legacy() {
   const [active, setActive] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return true;
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+  const [inView, setInView] = useState(false);
+  const [tabVisible, setTabVisible] = useState(() =>
+    typeof document !== "undefined" ? !document.hidden : true,
+  );
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries[0].isIntersecting),
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (!autoPlay || !inView || !tabVisible) return;
+    const timer = window.setInterval(() => {
+      setActive((prev) => (prev + 1) % ERAS.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [autoPlay, inView, tabVisible]);
+
+  const selectEra = (index: number) => {
+    setAutoPlay(false);
+    setActive(index);
+  };
+
   const era = ERAS[active];
   const progressPct = ((active + 1) / ERAS.length) * 100;
 
   const onTabKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
-      setActive((i) => (i + 1) % ERAS.length);
+      selectEra((active + 1) % ERAS.length);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      setActive((i) => (i - 1 + ERAS.length) % ERAS.length);
+      selectEra((active - 1 + ERAS.length) % ERAS.length);
     }
   };
 
   return (
-    <section className="section" id="legacy">
+    <section className="section" id="legacy" ref={sectionRef}>
       <div className="container">
         <SectionHead
           eyebrow="OUR LEGACY"
@@ -134,7 +177,7 @@ export default function Legacy() {
               className={`era-tab${i === active ? " is-active" : ""}`}
               data-reveal
               data-reveal-delay={i * 60}
-              onClick={() => setActive(i)}
+              onClick={() => selectEra(i)}
             >
               <span>{item.name}</span>
               <strong>{item.year}</strong>
@@ -153,7 +196,7 @@ export default function Legacy() {
                 type="button"
                 className="btn btn-outline btn-small"
                 disabled={active === 0}
-                onClick={() => setActive((i) => Math.max(0, i - 1))}
+                onClick={() => selectEra(Math.max(0, active - 1))}
               >
                 ← Prev
               </button>
@@ -161,7 +204,7 @@ export default function Legacy() {
                 type="button"
                 className="btn btn-outline btn-small"
                 disabled={active === ERAS.length - 1}
-                onClick={() => setActive((i) => Math.min(ERAS.length - 1, i + 1))}
+                onClick={() => selectEra(Math.min(ERAS.length - 1, active + 1))}
               >
                 Next →
               </button>
