@@ -1,0 +1,510 @@
+openapi: 3.1.0
+info:
+  title: CSEC ASTU Portfolio API
+  version: 1.0.0
+  description: Backend REST API specification for the CSEC ASTU portfolio platform (Events, Projects, Media Uploads, Partnership Inquiries, and Officer Auth).
+servers:
+  - url: https://api.csec-astu.org/api/v1
+    description: Production
+  - url: http://localhost:4000/api/v1
+    description: Local development
+
+tags:
+  - name: Health
+  - name: Auth
+  - name: Events
+  - name: Projects
+  - name: Uploads
+  - name: Inquiries
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: csec_session
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string }
+                  issue: { type: string }
+    User:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string, format: email }
+        role: { type: string, enum: [officer, admin] }
+    ClubEvent:
+      type: object
+      required: [id, title, kind, label, date, dateLabel, place, summary, visible]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        kind: { type: string, enum: [upcoming, past] }
+        label: { type: string, enum: [WORKSHOP, HACKATHON, CONTEST, TRAINING, TALK, GATHERING] }
+        date: { type: string, description: "ISO YYYY-MM-DD or empty string" }
+        dateLabel: { type: string }
+        place: { type: string }
+        summary: { type: string }
+        image: { type: [string, "null"], format: uri }
+        visible: { type: boolean }
+        sortOrder: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    ClubProject:
+      type: object
+      required: [id, title, division, status, summary, stack, visible]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        division:
+          type: string
+          enum: [Development, Competitive Programming, Cybersecurity, AI and Data, Design and Media]
+        status: { type: string }
+        summary: { type: string }
+        stack: { type: array, items: { type: string } }
+        href: { type: [string, "null"], format: uri }
+        linkLabel: { type: [string, "null"] }
+        featured: { type: boolean }
+        image: { type: [string, "null"], format: uri }
+        visible: { type: boolean }
+        sortOrder: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+    Inquiry:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        organization: { type: string }
+        email: { type: [string, "null"], format: email }
+        interest: { type: string }
+        note: { type: string }
+        status: { type: string, enum: [new, contacted, archived] }
+        internalNotes: { type: string }
+        createdAt: { type: string, format: date-time }
+
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Check API and database health
+      responses:
+        "200":
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  db: { type: string, example: connected }
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate club officer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user: { $ref: "#/components/schemas/User" }
+        "401": { description: Invalid credentials }
+        "429": { description: Rate limit exceeded }
+
+  /auth/logout:
+    post:
+      tags: [Auth]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Clear active session
+      responses:
+        "204": { description: Logged out }
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Get current authenticated officer
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user: { $ref: "#/components/schemas/User" }
+        "401": { description: Unauthorized }
+
+  /events:
+    get:
+      tags: [Events]
+      summary: List public visible events
+      parameters:
+        - name: kind
+          in: query
+          schema: { type: string, enum: [upcoming, past] }
+      responses:
+        "200":
+          description: Visible events ordered by sortOrder
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ClubEvent" }
+
+  /admin/events:
+    get:
+      tags: [Events]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: List all events (including hidden)
+      parameters:
+        - name: kind
+          in: query
+          schema: { type: string, enum: [upcoming, past] }
+        - name: visible
+          in: query
+          schema: { type: boolean }
+        - name: q
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Events list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ClubEvent" }
+    post:
+      tags: [Events]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Create an event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ClubEvent" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ClubEvent" }
+
+  /admin/events/{id}:
+    patch:
+      tags: [Events]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Update an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ClubEvent" }
+        "404": { description: Not found }
+    delete:
+      tags: [Events]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Delete an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Deleted }
+        "404": { description: Not found }
+
+  /admin/events/reorder:
+    put:
+      tags: [Events]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Reorder events
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderedIds]
+              properties:
+                orderedIds: { type: array, items: { type: string } }
+      responses:
+        "200": { description: Reordered }
+
+  /admin/events/import:
+    post:
+      tags: [Events]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Bulk import events from JSON backup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [events]
+              properties:
+                events:
+                  type: array
+                  items: { $ref: "#/components/schemas/ClubEvent" }
+      responses:
+        "200": { description: Imported }
+
+  /projects:
+    get:
+      tags: [Projects]
+      summary: List public visible projects
+      parameters:
+        - name: division
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Visible projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ClubProject" }
+
+  /admin/projects:
+    get:
+      tags: [Projects]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: List all projects (including hidden)
+      parameters:
+        - name: division
+          in: query
+          schema: { type: string }
+        - name: visible
+          in: query
+          schema: { type: boolean }
+        - name: q
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Projects list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/ClubProject" }
+    post:
+      tags: [Projects]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ClubProject" }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ClubProject" }
+
+  /admin/projects/{id}:
+    patch:
+      tags: [Projects]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Update a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ClubProject" }
+        "404": { description: Not found }
+    delete:
+      tags: [Projects]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Delete a project
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Deleted }
+        "404": { description: Not found }
+
+  /admin/projects/import:
+    post:
+      tags: [Projects]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Bulk import projects from JSON backup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [projects]
+              properties:
+                projects:
+                  type: array
+                  items: { $ref: "#/components/schemas/ClubProject" }
+      responses:
+        "200": { description: Imported }
+
+  /admin/uploads:
+    post:
+      tags: [Uploads]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Upload and resize an event or project image
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, folder]
+              properties:
+                file: { type: string, format: binary }
+                folder: { type: string, enum: [events, projects] }
+      responses:
+        "201":
+          description: Uploaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url: { type: string, format: uri }
+                  width: { type: integer }
+                  height: { type: integer }
+                  sizeBytes: { type: integer }
+        "413": { description: File exceeds 5 MB limit }
+
+  /inquiries:
+    post:
+      tags: [Inquiries]
+      summary: Submit a company partnership inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, organization, interest]
+              properties:
+                name: { type: string }
+                organization: { type: string }
+                email: { type: string, format: email }
+                interest: { type: string }
+                note: { type: string }
+                website: { type: string, description: "Hidden honeypot field; must be empty" }
+      responses:
+        "201":
+          description: Inquiry submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+                  status: { type: string, example: new }
+                  createdAt: { type: string, format: date-time }
+        "429": { description: Rate limit exceeded }
+
+  /admin/inquiries:
+    get:
+      tags: [Inquiries]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: List submitted partnership inquiries
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [new, contacted, archived] }
+      responses:
+        "200":
+          description: Inquiries list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/Inquiry" }
+
+  /admin/inquiries/{id}:
+    patch:
+      tags: [Inquiries]
+      security: [{ cookieAuth: [] }, { bearerAuth: [] }]
+      summary: Update inquiry status or internal notes
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: { type: string, enum: [new, contacted, archived] }
+                internalNotes: { type: string }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Inquiry" }
+        "404": { description: Not found }
