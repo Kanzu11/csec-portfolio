@@ -6,6 +6,7 @@ const config = loadConfig();
 const db = createDb(config.DATABASE_URL);
 const app = createApp({
   checkDb: () => db.$queryRaw`SELECT 1`,
+  db,
   logLevel: config.LOG_LEVEL,
 });
 
