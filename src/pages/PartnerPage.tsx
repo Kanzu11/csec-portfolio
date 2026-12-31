@@ -3,48 +3,70 @@ import SectionHead from "../components/SectionHead";
 import PartnerDialog from "../components/PartnerDialog";
 import { PARTNER_HEADING, PARTNER_OPTIONS, PARTNER_SUMMARY, VISIT } from "../data/content";
 
+const FACTS = [
+  { value: "140+", label: "Active Vetted Members" },
+  { value: "5", label: "Technical Divisions" },
+  { value: "12 YRS", label: "Unbroken Continuity" },
+  { value: "ADAMA", label: "Direct ASTU Campus" },
+];
+
 const STEPS = [
   {
     title: "Start one conversation",
-    body: "Send the short inquiry below, or copy it into your own email. Tell us which option fits and what your team needs.",
+    body: "Pick the partnership track below and send the short pre-filled inquiry—takes under a minute.",
   },
   {
     title: "Meet the club",
-    body: "Visit us in Adama or meet online. See a division session, meet the leads, and agree on scope, dates, and what success looks like.",
+    body: "Visit us in Adama or meet online. Sit in on a division clinic, meet the leads, and align on scope and timeline.",
   },
   {
     title: "Build in the open",
-    body: "Members do the work with mentors reviewing. You get progress you can see, and a result you can share with your team.",
+    body: "Members deliver with mentors reviewing milestones. You see real engineering progress, not slideware.",
   },
 ];
 
-/**
- * Partner page: the five partnership options from the club content
- * seed, what partners get, how to start, and visit details.
- */
 export default function PartnerPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedTrack, setSelectedTrack] = useState<string>(PARTNER_OPTIONS[0].title);
+
+  const openTrack = (trackTitle: string) => {
+    setSelectedTrack(trackTitle);
+    setDialogOpen(true);
+  };
 
   return (
     <main>
       <section className="page-hero">
         <div className="container">
-          <p className="eyebrow hero-in" style={{ animationDelay: "60ms" }}>
-            PARTNER WITH US
+          <p className="eyebrow hero-in" style={{ animationDelay: "50ms" }}>
+            PARTNER WITH US // COMPANIES &amp; SPONSORS
           </p>
-          <h1 className="page-title hero-in" style={{ animationDelay: "160ms" }}>
+          <h1 className="page-title hero-in" style={{ animationDelay: "140ms" }}>
             {PARTNER_HEADING}
           </h1>
-          <p className="page-lede hero-in" style={{ animationDelay: "280ms" }}>
+          <p className="page-lede hero-in" style={{ animationDelay: "260ms" }}>
             {PARTNER_SUMMARY}
           </p>
-          <div className="hero-actions hero-in" style={{ animationDelay: "400ms" }}>
-            <button type="button" className="btn btn-dark" onClick={() => setDialogOpen(true)}>
+          <div className="hero-actions hero-in" style={{ animationDelay: "380ms" }}>
+            <button
+              type="button"
+              className="btn btn-dark"
+              onClick={() => openTrack(PARTNER_OPTIONS[0].title)}
+            >
               Start a Partnership Inquiry <span className="btn-arrow" aria-hidden="true">→</span>
             </button>
             <a className="btn btn-outline" href="#/work">
               See Our Work First
             </a>
+          </div>
+
+          <div className="partner-facts hero-in" style={{ animationDelay: "480ms" }}>
+            {FACTS.map((fact) => (
+              <div className="partner-fact" key={fact.label}>
+                <strong>{fact.value}</strong>
+                <span>{fact.label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -54,7 +76,7 @@ export default function PartnerPage() {
           <SectionHead
             eyebrow="FIVE WAYS IN"
             title="Choose How to Partner"
-            note="Every option starts the same way: one conversation. Pick the door that fits your team."
+            note="Select any track to open a pre-filled inquiry tailored to your team's goal."
           />
           <div className="partner-option-list">
             {PARTNER_OPTIONS.map((option, i) => (
@@ -63,8 +85,18 @@ export default function PartnerPage() {
                   {String(i + 1).padStart(2, "0")}
                 </p>
                 <div>
+                  <p className="card-label" style={{ marginBottom: "8px" }}>
+                    {option.track}
+                  </p>
                   <h3>{option.title}</h3>
                   <p className="card-body">{option.body}</p>
+                  <button
+                    type="button"
+                    className="partner-track-btn"
+                    onClick={() => openTrack(option.title)}
+                  >
+                    Inquire about this track →
+                  </button>
                 </div>
                 <div className="partner-option-get">
                   <p className="card-label">WHAT YOU GET</p>
@@ -81,8 +113,8 @@ export default function PartnerPage() {
           <SectionHead eyebrow="HOW TO START" title="Three Steps, No Maze" />
           <div className="proof-grid proof-grid-page">
             {STEPS.map((step, i) => (
-              <article className="proof-item" key={step.title} data-reveal data-reveal-delay={i * 80}>
-                <p className="card-label">STEP {i + 1}</p>
+              <article className="proof-item" key={step.title} data-reveal data-reveal-delay={i * 75}>
+                <p className="card-label">STEP 0{i + 1}</p>
                 <h3>{step.title}</h3>
                 <p className="card-body">{step.body}</p>
               </article>
@@ -92,11 +124,15 @@ export default function PartnerPage() {
             <div>
               <h3>Ready when you are.</h3>
               <p className="card-body">
-                The inquiry takes under a minute. Copy it, or send it as an email, and the club
-                will reply with next steps.
+                The inquiry takes under a minute. Copy it directly or open it in your email
+                client—we reply with next steps.
               </p>
             </div>
-            <button type="button" className="btn btn-dark" onClick={() => setDialogOpen(true)}>
+            <button
+              type="button"
+              className="btn btn-dark"
+              onClick={() => openTrack(PARTNER_OPTIONS[3].title)}
+            >
               Start a Partnership Inquiry <span className="btn-arrow" aria-hidden="true">→</span>
             </button>
           </div>
@@ -118,7 +154,7 @@ export default function PartnerPage() {
                   decoding="async"
                 />
               </span>
-              <figcaption>CSEC ASTU members gathered on campus</figcaption>
+              <figcaption>CSEC ASTU members gathered on campus in Adama</figcaption>
             </figure>
             <div data-reveal>
               <p className="eyebrow eyebrow-rule">
@@ -127,9 +163,9 @@ export default function PartnerPage() {
               </p>
               <h2>{VISIT.heading}</h2>
               <p className="card-body visit-place">{VISIT.place}</p>
-              <p className="mono-line">PLUS CODE: {VISIT.plusCode}</p>
+              <p className="mono-line">PLUS CODE // {VISIT.plusCode}</p>
               <p className="mono-line">
-                CONTACT (PLACEHOLDER):{" "}
+                EMAIL //{" "}
                 <a className="visit-mail" href="mailto:partnerships@csec-astu.org">
                   partnerships@csec-astu.org
                 </a>
@@ -138,7 +174,11 @@ export default function PartnerPage() {
                 <a className="btn btn-dark" href={VISIT.mapsUrl} target="_blank" rel="noreferrer">
                   Open in Google Maps <span className="btn-arrow" aria-hidden="true">↗</span>
                 </a>
-                <button type="button" className="btn btn-outline" onClick={() => setDialogOpen(true)}>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => openTrack(PARTNER_OPTIONS[0].title)}
+                >
                   Send an Inquiry
                 </button>
               </div>
@@ -151,6 +191,7 @@ export default function PartnerPage() {
         open={dialogOpen}
         onClose={() => setDialogOpen(false)}
         interests={PARTNER_OPTIONS.map((option) => option.title)}
+        initialInterest={selectedTrack}
       />
     </main>
   );

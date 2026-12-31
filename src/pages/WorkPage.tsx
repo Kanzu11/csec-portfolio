@@ -1,33 +1,58 @@
+import { useEffect, useMemo, useState } from "react";
 import SectionHead from "../components/SectionHead";
-import { ACHIEVEMENTS, DIVISIONS, PROJECTS } from "../data/content";
+import ProjectCard from "../components/ProjectCard";
+import { ACHIEVEMENTS, DIVISIONS } from "../data/content";
+import {
+  PROJECTS_STORAGE_KEY,
+  getPublicProjects,
+  type ClubProject,
+} from "../data/projects";
 
-/**
- * Work and Divisions page. Content comes from the club content seed:
- * five divisions, three achievements, and project titles with a
- * neutral line until the team writes verified project summaries.
- */
 export default function WorkPage() {
+  const [projects, setProjects] = useState<ClubProject[]>(() => getPublicProjects());
+  const [divisionFilter, setDivisionFilter] = useState<string>("All");
+
+  useEffect(() => {
+    const refresh = () => setProjects(getPublicProjects());
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === PROJECTS_STORAGE_KEY) refresh();
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+
+  const divisionNames = useMemo(() => ["All", ...DIVISIONS.map((d) => d.title)], []);
+
+  const filteredProjects = useMemo(() => {
+    if (divisionFilter === "All") return projects;
+    return projects.filter((p) => p.division === divisionFilter);
+  }, [projects, divisionFilter]);
+
   return (
     <main>
       <section className="page-hero">
         <div className="container">
-          <p className="eyebrow hero-in" style={{ animationDelay: "60ms" }}>
-            OUR WORK AND DIVISIONS
+          <p className="eyebrow hero-in" style={{ animationDelay: "50ms" }}>
+            OUR WORK &amp; DIVISIONS
           </p>
-          <h1 className="page-title hero-in" style={{ animationDelay: "160ms" }}>
+          <h1 className="page-title hero-in" style={{ animationDelay: "140ms" }}>
             Work that ships. Divisions that teach.
           </h1>
-          <p className="page-lede hero-in" style={{ animationDelay: "280ms" }}>
-            Five divisions, one club. Members design, build, compete, and defend, and the proof
-            is public: a national contest hosted at ASTU, results on national stages, and
-            software the campus uses every day.
+          <p className="page-lede hero-in" style={{ animationDelay: "260ms" }}>
+            Five specialized divisions, one engineering culture. Members design, build, compete,
+            and defend—with public proof across national contests, CTF podiums, and live campus
+            infrastructure.
           </p>
-          <div className="hero-actions hero-in" style={{ animationDelay: "400ms" }}>
+          <div className="hero-actions hero-in" style={{ animationDelay: "380ms" }}>
             <a className="btn btn-dark" href="#/partner">
               Partner With Us <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a className="btn btn-outline" href="#events">
-              See Our Events
+            <a className="btn btn-outline" href="#/admin">
+              Update in Admin Studio
             </a>
           </div>
         </div>
@@ -38,7 +63,7 @@ export default function WorkPage() {
           <SectionHead
             eyebrow="THE DIVISIONS"
             title="Five Ways to Build Here"
-            note="Every member joins a division, learns with a cohort, and ships work the club can point to."
+            note="Every member joins a division, learns with a peer cohort, and ships work the club can stand behind."
           />
           <div className="division-grid">
             {DIVISIONS.map((division, i) => (
@@ -46,7 +71,7 @@ export default function WorkPage() {
                 className="division-card"
                 key={division.id}
                 data-reveal
-                data-reveal-delay={(i % 3) * 80}
+                data-reveal-delay={(i % 3) * 70}
               >
                 <span className="photo-frame division-photo">
                   <img
@@ -58,24 +83,28 @@ export default function WorkPage() {
                   />
                 </span>
                 <div className="division-copy">
-                  <p className="card-label">DIVISION {String(i + 1).padStart(2, "0")}</p>
+                  <p className="card-label">
+                    {String(i + 1).padStart(2, "0")} // {division.tag}
+                  </p>
                   <h3>{division.title}</h3>
                   <p className="card-body">{division.summary}</p>
+                  <p className="division-cadence">{division.cadence}</p>
                   <p className="division-caption">{division.caption}</p>
                 </div>
               </article>
             ))}
-            <article className="division-card division-card-cta" data-reveal data-reveal-delay={160}>
+            <article className="division-card division-card-cta" data-reveal data-reveal-delay={140}>
               <div className="division-copy">
-                <p className="card-label">NOT SURE WHERE YOU FIT?</p>
-                <h3>Start with one session.</h3>
+                <p className="card-label">FOR COMPANIES &amp; MENTORS</p>
+                <h3>Meet all five in one visit.</h3>
                 <p className="card-body">
-                  Come to a workshop, meet the divisions in person, and pick the room where you
-                  want to learn. Companies can meet all five in one visit.
+                  Pair your senior engineers with a division for workshops, judge a campus
+                  hackathon, or recruit across cohorts from Adama Science and Technology
+                  University.
                 </p>
-                <p className="featured-links">
+                <p className="featured-links" style={{ marginTop: "auto", paddingTop: "24px" }}>
                   <a href="#/partner">
-                    Plan a visit <span className="btn-arrow" aria-hidden="true">→</span>
+                    Plan a partnership <span className="btn-arrow" aria-hidden="true">→</span>
                   </a>
                 </p>
               </div>
@@ -89,12 +118,12 @@ export default function WorkPage() {
           <SectionHead
             eyebrow="PROOF, NOT PROMISES"
             title="What the Club Has Done"
-            note="Three results a partner can check: a national contest, national stages, and live campus software."
+            note="Three verifiable results: a national contest hosted on campus, national podium finishes, and live software."
           />
           <div className="proof-grid proof-grid-page">
             {ACHIEVEMENTS.map((item, i) => (
-              <article className="proof-item" key={item.id} data-reveal data-reveal-delay={i * 80}>
-                <p className="card-label">{String(i + 1).padStart(2, "0")}</p>
+              <article className="proof-item" key={item.id} data-reveal data-reveal-delay={i * 75}>
+                <p className="card-label">{item.tag}</p>
                 <h3>{item.title}</h3>
                 <p className="card-body">{item.summary}</p>
               </article>
@@ -108,34 +137,52 @@ export default function WorkPage() {
           <SectionHead
             eyebrow="CLUB PROJECTS"
             title="Built by Members"
-            note="Project titles from the club. Full project stories are being written and verified by the team."
+            note="Filter by division below. Club coordinators can add or update project cards live in Admin Studio."
           />
-          <div className="project-grid project-grid-page">
-            {PROJECTS.map((project, i) => (
-              <article
-                className="project-card"
-                key={project.id}
-                data-reveal
-                data-reveal-delay={(i % 2) * 80}
+
+          <div className="filter-pills" role="group" aria-label="Filter projects by division">
+            {divisionNames.map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={`filter-pill${divisionFilter === name ? " is-active" : ""}`}
+                onClick={() => setDivisionFilter(name)}
               >
-                <p className="card-label">CLUB PROJECT {String(i + 1).padStart(2, "0")}</p>
-                <h3>{project.title}</h3>
-                <p className="card-body">{project.note}</p>
-                {project.href && (
-                  <p className="featured-links">
-                    <a href={project.href} target="_blank" rel="noreferrer">
-                      {project.linkLabel} <span className="btn-arrow" aria-hidden="true">↗</span>
-                    </a>
-                  </p>
-                )}
-              </article>
+                {name === "All" ? `All Divisions (${projects.length})` : name}
+              </button>
             ))}
-            <article className="project-card project-card-cta" data-reveal data-reveal-delay={80}>
+          </div>
+
+          <div className="project-grid project-grid-page">
+            {filteredProjects.map((project, i) => (
+              <div key={project.id} data-reveal data-reveal-delay={(i % 2) * 70}>
+                <ProjectCard project={project} />
+              </div>
+            ))}
+            {filteredProjects.length === 0 && (
+              <article className="project-card">
+                <p className="card-label">EMPTY FILTER</p>
+                <h3>No published projects in {divisionFilter} yet</h3>
+                <p className="card-body">
+                  Coordinators can publish a new project for this division in the Admin Studio.
+                </p>
+                <p className="featured-links">
+                  <button
+                    type="button"
+                    className="partner-track-btn"
+                    onClick={() => setDivisionFilter("All")}
+                  >
+                    Show all projects →
+                  </button>
+                </p>
+              </article>
+            )}
+            <article className="project-card project-card-cta" data-reveal data-reveal-delay={70}>
               <p className="card-label">YOUR PROJECT HERE</p>
-              <h3>Offer a real project.</h3>
+              <h3>Offer a real engineering brief.</h3>
               <p className="card-body">
-                Bring a real problem from your team and let a division build the answer with
-                mentors reviewing along the way.
+                Bring a scoped problem from your team and let a CSEC ASTU division build a
+                working solution with mentors reviewing every milestone.
               </p>
               <p className="featured-links">
                 <a href="#/partner">
