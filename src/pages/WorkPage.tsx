@@ -7,6 +7,7 @@ import {
   getPublicProjects,
   type ClubProject,
 } from "../data/projects";
+import { DivisionMotionIcon } from "../components/MotionIcons";
 
 export default function WorkPage() {
   const [projects, setProjects] = useState<ClubProject[]>(() => getPublicProjects());
@@ -83,9 +84,14 @@ export default function WorkPage() {
                   />
                 </span>
                 <div className="division-copy">
-                  <p className="card-label">
-                    {String(i + 1).padStart(2, "0")} • {division.tag}
-                  </p>
+                  <div className="division-card-head">
+                    <span className="motion-icon-badge motion-icon-badge-sm">
+                      <DivisionMotionIcon id={division.id} size={18} />
+                    </span>
+                    <p className="card-label" style={{ margin: 0 }}>
+                      {String(i + 1).padStart(2, "0")} • {division.tag}
+                    </p>
+                  </div>
                   <h3>{division.title}</h3>
                   <p className="card-body">{division.summary}</p>
                   <p className="division-cadence">{division.cadence}</p>
@@ -141,16 +147,22 @@ export default function WorkPage() {
           />
 
           <div className="filter-pills" role="group" aria-label="Filter projects by division">
-            {divisionNames.map((name) => (
-              <button
-                key={name}
-                type="button"
-                className={`filter-pill${divisionFilter === name ? " is-active" : ""}`}
-                onClick={() => setDivisionFilter(name)}
-              >
-                {name === "All" ? `All Divisions (${projects.length})` : name}
-              </button>
-            ))}
+            {divisionNames.map((name) => {
+              const matchedDiv = DIVISIONS.find((d) => d.title === name);
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  className={`filter-pill${divisionFilter === name ? " is-active" : ""}`}
+                  onClick={() => setDivisionFilter(name)}
+                >
+                  {matchedDiv && <DivisionMotionIcon id={matchedDiv.id} size={14} />}
+                  <span>
+                    {name === "All" ? `All Divisions (${projects.length})` : name}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="project-grid project-grid-page">

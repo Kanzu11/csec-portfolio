@@ -6,6 +6,7 @@ import {
   getPublicProjects,
   type ClubProject,
 } from "../data/projects";
+import { DivisionMotionIcon, LiveBeacon } from "./MotionIcons";
 
 export default function Work() {
   const [active, setActive] = useState(0);
@@ -53,7 +54,10 @@ export default function Work() {
             <div className="featured-copy">
               <p className="badge-row">
                 <span className="badge">FEATURED PROJECT</span>
-                <span className="badge-mono">{featured.status}</span>
+                <span className="badge-mono badge-live">
+                  <LiveBeacon label="Live" />
+                  <span>{featured.status}</span>
+                </span>
               </p>
               <h3>{featured.title}</h3>
               <p className="card-body">{featured.summary}</p>
@@ -144,14 +148,20 @@ export default function Work() {
                 className={i === active ? "is-active" : ""}
                 onClick={() => setActive(i)}
               >
-                {item.title}
+                <DivisionMotionIcon id={item.id} size={17} />
+                <span>{item.title}</span>
               </button>
             ))}
           </div>
           <div className="division-panel" key={division.id} role="tabpanel">
-            <div>
-              <p className="card-label">RESPONSIBILITIES</p>
-              <p className="card-body">{division.responsibilities}</p>
+            <div className="division-panel-intro">
+              <span className="motion-icon-badge">
+                <DivisionMotionIcon id={division.id} size={22} />
+              </span>
+              <div>
+                <p className="card-label" style={{ marginBottom: "6px" }}>RESPONSIBILITIES</p>
+                <p className="card-body" style={{ marginTop: 0 }}>{division.responsibilities}</p>
+              </div>
             </div>
             <div>
               <p className="card-label">WEEKLY ACTIVITIES</p>

@@ -1,5 +1,6 @@
 import PartnerDialog from "./PartnerDialog";
 import CsecLogo from "./CsecLogo";
+import { PartnerMotionIcon } from "./MotionIcons";
 
 const CARDS = [
   {
@@ -61,7 +62,12 @@ export default function Partner({
         <div className="partner-grid">
           {CARDS.map((card, i) => (
             <article className="partner-card" key={card.label} data-reveal data-reveal-delay={i * 65}>
-              <p className="card-label card-label-light">{card.label}</p>
+              <div className="partner-card-top">
+                <p className="card-label card-label-light" style={{ margin: 0 }}>{card.label}</p>
+                <span className="motion-icon-badge motion-icon-badge-dark">
+                  <PartnerMotionIcon index={i} size={20} />
+                </span>
+              </div>
               <h3>{card.title}</h3>
               <p>{card.body}</p>
             </article>

@@ -1,6 +1,13 @@
 import { useState } from "react";
 import SectionHead from "./SectionHead";
 import { ACHIEVEMENTS } from "../data/content";
+import { ContestHostIcon, CtfShieldIcon, GlobalStageIcon } from "./MotionIcons";
+
+function AchievementIcon({ id }: { id: string }) {
+  if (id === "etcpc-host") return <ContestHostIcon />;
+  if (id === "hackathons-ctfs") return <CtfShieldIcon />;
+  return <GlobalStageIcon />;
+}
 
 export default function Achievements() {
   const [active, setActive] = useState(0);
@@ -23,12 +30,17 @@ export default function Achievements() {
                 aria-selected={i === active}
                 className={`achievement-item${i === active ? " is-active" : ""}`}
                 key={item.id}
-                data-reveal
-                data-reveal-delay={i * 70}
+                data-reveal="slide"
+                data-reveal-delay={i * 75}
                 onClick={() => setActive(i)}
                 onMouseEnter={() => setActive(i)}
               >
-                <p className="achievement-meta">{item.tag}</p>
+                <div className="achievement-head">
+                  <span className="motion-icon-badge motion-icon-badge-sm">
+                    <AchievementIcon id={item.id} />
+                  </span>
+                  <p className="achievement-meta" style={{ margin: 0 }}>{item.tag}</p>
+                </div>
                 <h3>{item.title}</h3>
                 <p className="achievement-sub">{item.subtitle}</p>
                 <p className="card-body">{item.summary}</p>
@@ -36,7 +48,7 @@ export default function Achievements() {
             ))}
           </div>
 
-          <div className="achievements-media" data-reveal>
+          <div className="achievements-media" data-reveal="curtain">
             <figure className="photo-figure">
               <span className="photo-frame">
                 <img

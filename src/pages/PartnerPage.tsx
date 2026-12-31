@@ -2,6 +2,7 @@ import { useState } from "react";
 import SectionHead from "../components/SectionHead";
 import PartnerDialog from "../components/PartnerDialog";
 import { PARTNER_HEADING, PARTNER_OPTIONS, PARTNER_SUMMARY, VISIT } from "../data/content";
+import { PartnerMotionIcon } from "../components/MotionIcons";
 
 const FACTS = [
   { value: "140+", label: "Active Vetted Members" },
@@ -80,10 +81,15 @@ export default function PartnerPage() {
           />
           <div className="partner-option-list">
             {PARTNER_OPTIONS.map((option, i) => (
-              <article className="partner-option" key={option.title} data-reveal>
-                <p className="partner-option-index" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
+              <article className="partner-option" key={option.title} data-reveal="slide" data-reveal-delay={i * 55}>
+                <div className="partner-option-lead">
+                  <p className="partner-option-index" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <span className="motion-icon-badge motion-icon-badge-sm">
+                    <PartnerMotionIcon index={i} size={18} />
+                  </span>
+                </div>
                 <div>
                   <p className="card-label" style={{ marginBottom: "8px" }}>
                     {option.track}
