@@ -51,8 +51,8 @@ export default function WorkPage() {
             <a className="btn btn-dark" href="#/partner">
               Partner With Us <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a className="btn btn-outline" href="#/admin">
-              Update in Admin Studio
+            <a className="btn btn-outline" href="#events">
+              Upcoming Events
             </a>
           </div>
         </div>
@@ -84,7 +84,7 @@ export default function WorkPage() {
                 </span>
                 <div className="division-copy">
                   <p className="card-label">
-                    {String(i + 1).padStart(2, "0")} // {division.tag}
+                    {String(i + 1).padStart(2, "0")} • {division.tag}
                   </p>
                   <h3>{division.title}</h3>
                   <p className="card-body">{division.summary}</p>
@@ -137,7 +137,7 @@ export default function WorkPage() {
           <SectionHead
             eyebrow="CLUB PROJECTS"
             title="Built by Members"
-            note="Filter by division below. Club coordinators can add or update project cards live in Admin Studio."
+            note="Production university platforms, developer tooling, and student-engineered applications built across our five divisions."
           />
 
           <div className="filter-pills" role="group" aria-label="Filter projects by division">
@@ -164,7 +164,7 @@ export default function WorkPage() {
                 <p className="card-label">EMPTY FILTER</p>
                 <h3>No published projects in {divisionFilter} yet</h3>
                 <p className="card-body">
-                  Coordinators can publish a new project for this division in the Admin Studio.
+                  No published projects are listed under {divisionFilter} yet.
                 </p>
                 <p className="featured-links">
                   <button

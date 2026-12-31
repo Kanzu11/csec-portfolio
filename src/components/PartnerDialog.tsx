@@ -44,9 +44,9 @@ export default function PartnerDialog({
   if (!open) return null;
 
   const parts = [
-    `Hello CSEC ASTU,`,
-    `My name is ${name.trim() || "[Your Name]"} from ${org.trim() || "[Organization]"}.`,
-    `We are interested in: ${interest}.`,
+    `Dear CSEC ASTU Leadership,`,
+    `My name is ${name.trim() || "[Your Name]"} with ${org.trim() || "[Organization]"}.`,
+    `We would like to discuss: ${interest}.`,
   ];
   if (email.trim()) parts.push(`Reply-to: ${email.trim()}`);
   if (note.trim()) parts.push(`Context: ${note.trim()}`);
@@ -75,7 +75,7 @@ export default function PartnerDialog({
         <button type="button" className="dialog-close" aria-label="Close dialog" onClick={onClose}>
           ×
         </button>
-        <p className="eyebrow">PARTNER WITH US // INQUIRY</p>
+        <p className="eyebrow">PARTNER WITH US • INQUIRY</p>
         <h3 id="partner-dialog-title">Start a partnership conversation</h3>
 
         <div className="dialog-row">

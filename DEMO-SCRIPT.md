@@ -1,56 +1,45 @@
 # CSEC ASTU Demo Video Script
 
-A timed 3-minute script for the Portfolio Challenge demo video. Read the quoted lines as written. Keep the site open in one browser tab, with a test event photo ready on the computer before recording. Record at a calm pace. If a segment runs long, shorten the pauses, not the words.
+A timed 3-minute walkthrough for the Portfolio Challenge submission. Keep the site open in one browser tab at `#/` before recording.
 
-Before recording: open the live site at the home page, sign out of the admin demo if you signed in before, and close other tabs and notifications.
+## 0:00 to 0:25 — Home: who we are
 
-## 0:00 to 0:25, Home: who we are
+On screen: Home hero (`#/`). Switch between `Algorithms`, `Campus Systems`, and `Security` in the hero panel, toggle dark/light mode once, then scroll to Impact.
 
-On screen: home page hero. Scroll slowly to the impact numbers.
+Say: "This is CSEC ASTU at Adama Science and Technology University. Twelve years, over 140 active builders, and five technical divisions—presented in an editorial system built with Newsreader, Inter, and IBM Plex Mono on warm cream and ink surfaces."
 
-Say: "This is CSEC ASTU, the Computer Science and Engineering Club at Adama Science and Technology University. Twelve years, more than 140 active members, and one goal: show companies the engineers Ethiopia is already producing. The design is quiet and editorial on purpose, with real club photos and subtle motion, so the proof carries the page."
+## 0:25 to 0:55 — Home: story & proof
 
-## 0:25 to 0:55, Home: the story
+On screen: Scroll through Legacy (click Next/Prev era), Teams, and Achievements (click a milestone card to swap the proof photo).
 
-On screen: keep scrolling through legacy, people, and achievements. Click one legacy era tab.
+Say: "The story is structured for companies to verify: ETCPC regional hosting at ASTU, ICPC pathways, a 3rd place finish at the Ethio telecom CTF, and real software running on campus. Even our chapter header updates live as you scroll, and Command-K opens an instant editorial index."
 
-Say: "The story runs in chapters. Our legacy, our people, and our achievements. We host the Ethiopian Collegiate Programming Contest at ASTU, our teams place on national hackathon and CTF stages, and our members ship software the campus actually uses. Everything a partner reads here is meant to be checked, not just believed."
+## 0:55 to 1:25 — Work & Divisions page
 
-## 0:55 to 1:25, Work and Divisions page
+On screen: Click **Our Work** (`#/work`). Show all five divisions, then click a division filter pill under **Built by Members**.
 
-On screen: click Our Work in the header. Scroll through the divisions, then the projects.
+Say: "Here are all five divisions with real campus photos and weekly cadences. Below them is our live project directory—filterable by division and editable straight from the Admin Studio."
 
-Say: "The Work page shows our five divisions, from Development and Competitive Programming to Cybersecurity, AI and Data, and Design and Media. Below them are our club projects, built by members. We present only what we can stand behind, and full project stories are being verified by the team before we claim more."
+## 1:25 to 1:50 — Partner page
 
-## 1:25 to 1:50, Partner page
+On screen: Click **Partner With Us** (`#/partner`). Click **Inquire about this track →** on one partnership row to open the pre-filled inquiry dialog, then close it.
 
-On screen: click Partner With Us. Scroll the five options, then open the inquiry dialog and close it.
+Say: "Companies have five clear doors in: sponsor, mentor, judge, recruit, or propose a real engineering project. Clicking any track pre-fills the inquiry modal so starting a conversation takes under a minute."
 
-Say: "For companies, there are five clear ways in: sponsor a contest, mentor a division, judge a hackathon, recruit our members and graduates, or offer a real project. Starting takes one short inquiry, and our visit details in Adama are right here with a Maps link. One conversation is enough to start."
+## 1:50 to 2:35 — Admin Studio: publish an event in one flow
 
-## 1:50 to 2:35, Admin demo: add an event
+On screen: Open **Admin Studio** (`#/admin`) from the footer. Click **Auto-fill & enter →**. Press **+ Add event**, enter a title, date, place, and summary, click a campus photo preset (or drop a photo), show the live preview card, and press **Save & Publish**.
 
-On screen: open Admin demo from the footer. Sign in with the demo code shown on screen. Press Add event, type a title, pick a date and place, write one summary sentence, upload the test photo.
+Say: "The Admin Studio is built for non-coders. Officers can manage both Events and Club Projects, drag-and-drop photos or pick campus presets, inspect the exact live preview card, and hit Save & Publish in one step—with JSON backup and restore built in."
 
-Say: "Now the part our club will use every week. The admin is built for non-coders. I sign in, press Add event, and fill plain fields: title, date, place, and a short summary. I add a photo, and the preview shows exactly the card visitors will see. No code, no guessing. I save it to the list, and press Publish."
+## 2:35 to 2:55 — Verify live on Home
 
-On screen: press Save to list, then Publish. Point at the status changing to "Everything published".
+On screen: Click the **CSEC ASTU** logo, jump to **Events**, and point out the newly published event card with its photo.
 
-## 2:35 to 2:55, Show it live
+Say: "And there it is, live on the homepage inside the exact same editorial system."
 
-On screen: click the CSEC ASTU logo to go home, then Events in the header. Show the new event card with its photo.
+## 2:55 to 3:00 — Close
 
-Say: "And here it is, live on the home page, with its photo, in the same design as the rest of the site. Hide, reorder, edit, or delete work the same simple way, and every change waits for Publish, so nothing goes live by accident."
+On screen: Scroll back to the top hero.
 
-## 2:55 to 3:00, Reliability close
-
-On screen: stay on the events section, or scroll back to the top.
-
-Say: "The site is fast, static, and honest about its limits. CSEC ASTU: twelve years of building the future, ready to build with you."
-
-## Recording notes
-
-- Total target: 3 minutes. The admin segment is the longest. Practice the form once before recording so typing stays smooth.
-- Use a real event title and photo for the demo event, so the live card looks genuine.
-- After recording, the demo event stays published in that browser only. Use Reset to original events in the admin if you want the placeholders back.
-- Say the honest limit out loud only if asked: the demo admin saves in this browser, and the production step is a shared backend with secure sign-in for approved people only. The README states this in full.
+Say: "Fast, accessible, zero bloat, and honest about its client-side demo limits. CSEC ASTU: twelve years of building the future."

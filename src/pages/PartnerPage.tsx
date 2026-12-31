@@ -39,7 +39,7 @@ export default function PartnerPage() {
       <section className="page-hero">
         <div className="container">
           <p className="eyebrow hero-in" style={{ animationDelay: "50ms" }}>
-            PARTNER WITH US // COMPANIES &amp; SPONSORS
+            PARTNER WITH US • INDUSTRY &amp; ACADEMIA
           </p>
           <h1 className="page-title hero-in" style={{ animationDelay: "140ms" }}>
             {PARTNER_HEADING}
@@ -163,9 +163,9 @@ export default function PartnerPage() {
               </p>
               <h2>{VISIT.heading}</h2>
               <p className="card-body visit-place">{VISIT.place}</p>
-              <p className="mono-line">PLUS CODE // {VISIT.plusCode}</p>
+              <p className="mono-line">PLUS CODE: {VISIT.plusCode}</p>
               <p className="mono-line">
-                EMAIL //{" "}
+                EMAIL:{" "}
                 <a className="visit-mail" href="mailto:partnerships@csec-astu.org">
                   partnerships@csec-astu.org
                 </a>

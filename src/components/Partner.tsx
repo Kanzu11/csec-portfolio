@@ -42,7 +42,7 @@ export default function Partner({
       <div className="container">
         <div className="partner-head" data-reveal>
           <div>
-            <p className="eyebrow eyebrow-light">PARTNER WITH US // ASTU</p>
+            <p className="eyebrow eyebrow-light">PARTNER WITH US • ASTU</p>
             <h2>Build the Next Chapter With Us</h2>
             <p className="partner-lede">
               Collaborate with CSEC ASTU to connect with emerging engineering talent, co-host

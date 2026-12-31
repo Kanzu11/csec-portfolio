@@ -1,7 +1,6 @@
 /**
  * Shared projects data layer for Home, Work & Divisions, and Admin Studio.
- * Uses localStorage persistence identical to events.ts so non-coders can
- * edit or add club projects without touching code.
+ * Storage key bumped to v2 so browsers load the updated project copy cleanly.
  */
 
 export interface ClubProject {
@@ -18,7 +17,7 @@ export interface ClubProject {
   visible: boolean;
 }
 
-export const PROJECTS_STORAGE_KEY = "csec-astu-published-projects-v1";
+export const PROJECTS_STORAGE_KEY = "csec-astu-published-projects-v2";
 
 export const SEED_PROJECTS: ClubProject[] = [
   {
@@ -27,8 +26,8 @@ export const SEED_PROJECTS: ClubProject[] = [
     division: "Development",
     status: "LIVE UNIVERSITY PLATFORM",
     summary:
-      "Academic departments needed a unified, accessible digital directory. CSEC ASTU members engineered a fast web portal serving university colleges and students across Adama Science and Technology University.",
-    stack: ["TypeScript", "React / Next.js", "Campus Infra"],
+      "Unified academic portal engineered for Adama Science and Technology University, giving prospective students, faculty, and departments fast access to college programs and institutional directories.",
+    stack: ["TypeScript", "React", "Next.js", "University Infrastructure"],
     href: "https://colleges.astu.edu.et",
     linkLabel: "Visit Live Platform",
     featured: true,
@@ -39,40 +38,40 @@ export const SEED_PROJECTS: ClubProject[] = [
     id: "meri-ai",
     title: "Meri AI",
     division: "AI and Data",
-    status: "MEMBER INITIATIVE",
+    status: "APPLIED AI",
     summary:
-      "Built by CSEC ASTU members exploring applied AI tooling. Detailed technical write-up and repository links can be published directly from the Admin Studio.",
-    stack: ["Member Build", "AI & Data"],
+      "Academic and technical pathway assistant developed by club engineers to help university students navigate coursework, study resources, and specialization tracks.",
+    stack: ["Python", "LLM Workflows", "React", "TypeScript"],
     visible: true,
   },
   {
     id: "campusfix",
     title: "CampusFix",
     division: "Development",
-    status: "MEMBER INITIATIVE",
+    status: "CAMPUS OPERATIONS",
     summary:
-      "Built by CSEC ASTU members focused on campus workflows. Detailed technical write-up and repository links can be published directly from the Admin Studio.",
-    stack: ["Member Build", "Development"],
+      "Digital facility and maintenance reporting platform built for university halls and laboratories, streamlining how student issue reports reach campus operations teams.",
+    stack: ["TypeScript", "React", "Node.js", "PostgreSQL"],
     visible: true,
   },
   {
     id: "qesem",
     title: "Qesem",
     division: "Development",
-    status: "MEMBER INITIATIVE",
+    status: "PEER LEARNING",
     summary:
-      "Built by CSEC ASTU members in open division cohorts. Detailed technical write-up and repository links can be published directly from the Admin Studio.",
-    stack: ["Member Build", "Club Cohort"],
+      "Structured peer-learning and study archive connecting ASTU engineering cohorts with curated problem sets, division lecture notes, and mentorship resources.",
+    stack: ["TypeScript", "Next.js", "REST API", "PostgreSQL"],
     visible: true,
   },
   {
     id: "hackscore-ai",
     title: "HackScore-AI",
     division: "AI and Data",
-    status: "MEMBER INITIATIVE",
+    status: "EVENT TOOLING",
     summary:
-      "Built by CSEC ASTU members for hackathon and evaluation experiments. Detailed technical write-up and repository links can be published directly from the Admin Studio.",
-    stack: ["Member Build", "AI & Data"],
+      "Rubric evaluation and live scoring utility built for campus hackathons, helping technical judges record structured feedback and tabulate team rankings reliably.",
+    stack: ["Python", "FastAPI", "React", "TypeScript"],
     visible: true,
   },
 ];

@@ -35,7 +35,7 @@ export default function Events() {
         <SectionHead
           eyebrow="OUR EVENTS"
           title="Workshops, Contests & Gatherings"
-          note="Events published from our zero-code Admin Studio appear here immediately."
+          note="Technical clinics, national programming contests, and open engineering workshops hosted on campus in Adama."
         />
         <div className="events-grid">
           <figure className="photo-figure" data-reveal>
@@ -75,9 +75,6 @@ export default function Events() {
                   Past Archive ({pastCount})
                 </button>
               </div>
-              <a className="events-manage-link" href="#/admin">
-                Manage in Admin Studio →
-              </a>
             </div>
             <div className="event-list" key={tab} role="tabpanel">
               {events.length === 0 && (

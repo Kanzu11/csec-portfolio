@@ -2,10 +2,10 @@ import SectionHead from "./SectionHead";
 
 const PEOPLE = [
   {
-    label: "STUDENT LEADERSHIP // FIVE DIVISIONS",
+    label: "STUDENT LEADERSHIP • FIVE DIVISIONS",
     title: "Division Leads & Technical Coordinators",
     body: "Each semester, elected student leads run weekly workshops, coordinate code reviews, onboard first-year builders, and keep five divisions shipping in sync.",
-    meta: "FOCUS // Campus Web Systems & Peer Mentorship",
+    meta: "FOCUS: Campus Web Systems & Peer Mentorship",
     image: "/images/club-session.jpg",
     alt: "CSEC ASTU member speaking during a club session on campus",
     position: "64% 40%",
@@ -13,10 +13,10 @@ const PEOPLE = [
     height: 960,
   },
   {
-    label: "ALUMNI NETWORK // INDUSTRY & ACADEMIA",
+    label: "ALUMNI NETWORK • TWELVE COHORTS",
     title: "Twelve Cohorts of ASTU Engineers",
     body: "More than 500 members have passed through our labs since 2014. Alumni stay connected as guest speakers, architecture mentors, contest judges, and hiring contacts.",
-    meta: "REACH // Software Industry, Research & Startups",
+    meta: "REACH: Software Industry, Research & Startups",
     image: "/images/hackfest-award.jpg",
     alt: "Members presenting an award at a CSEC ASTU HackFest",
     position: "66% 30%",
@@ -24,10 +24,10 @@ const PEOPLE = [
     height: 960,
   },
   {
-    label: "CONTEST OPERATIONS // NATIONAL HOSTING",
+    label: "CONTEST OPERATIONS • ETCPC HOST",
     title: "Problem Setters, Systems & Event Crew",
     body: "Hosting ETCPC at ASTU demands disciplined logistics—configuring contest workstations, testing problem sets, coordinating judges, and supporting visiting university teams.",
-    meta: "TRACK // ETCPC Operations & Campus HackFest",
+    meta: "TRACK: ETCPC Operations & Campus HackFest",
     image: "/images/etcpc-contest.jpg",
     alt: "University teams competing at workstations during ETCPC at ASTU",
     position: "50% 44%",
@@ -42,8 +42,8 @@ export default function People() {
       <div className="container">
         <SectionHead
           eyebrow="OUR PEOPLE"
-          title="The Teams Behind the Legacy"
-          note="COHORTS & ROLES // INDIVIDUAL BIOS PUBLISHED WITH MEMBER CONSENT"
+          title="The People Behind the Legacy"
+          note="Student division leads, national contest organizers, and twelve cohorts of alumni mentoring incoming engineers."
         />
         <div className="people-grid">
           {PEOPLE.map((person, i) => (

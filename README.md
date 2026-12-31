@@ -1,32 +1,47 @@
-# CSEC ASTU, The Living Legacy
+# CSEC ASTU — The Living Legacy
 
-React, TypeScript, and Vite website built from the club Figma design for CSEC ASTU, the Computer Science and Engineering Club at Adama Science and Technology University. Prepared for the Portfolio Challenge submission on January 3, 2027.
+Editorial portfolio and partnership platform for **CSEC ASTU** (Computer Science and Engineering Club at Adama Science and Technology University), built for the **CSEC ASTU Portfolio Challenge**.
 
-Motion is subtle only: fade-rise reveals, count-up stats, tab fades, a scroll progress line, and quiet hover states. Native scroll, no 3D, no WebGL. Reduced motion is respected.
+Repository: https://github.com/Kanzu11/csec-portfolio
 
-## Pages
+## Design System
 
-The site uses hash routing with no extra dependencies, so it works on any static host with zero config. Links look like `yoursite.com/#/work`.
+Built strictly around the club's editorial visual language—warm archival surfaces, high-contrast serif headlines, restrained bronze accents, and zero clutter:
 
-| Page | Link | What is on it |
+| Role | Token | Value |
 | --- | --- | --- |
-| Home | `#/` | Hero, impact, legacy era explorer, people, achievements, work and division explorer, events, partner footer with inquiry dialog |
-| Work and Divisions | `#/work` | The five divisions with real club photos, three achievements, and club projects |
-| Partner | `#/partner` | Five partnership options, what partners get, how to start, inquiry dialog, and visit details with a Google Maps link |
-| Admin demo | `#/admin` | Non-coder admin demo: sign in, add an event with a photo, preview it, publish it |
+| Primary Ink | `--primary` | `#171715` |
+| Secondary Bronze | `--secondary` | `#7C5730` |
+| Tertiary Charcoal | `--tertiary` | `#494648` |
+| Surface Cream | `--surface` | `#F2EFE8` |
+| Warm Accent | `--accent-warm` | `#FFDCC2` |
 
-Home section links such as `#impact`, `#legacy`, and `#events` still work, including from the other pages. The header takes you home first, then scrolls to the section.
+Typography:
+- **Display / Headings**: `Newsreader` (optical sizing `6..72`, upright weight `500`)
+- **Body / UI**: `Inter` (400 / 500 / 600 / 700 / 800)
+- **Labels / Technical Meta**: `IBM Plex Mono` (400 / 500 / 600)
 
-## Run locally
+Includes an editorial **light / dark surface toggle** (`#F2EFE8` ↔ `#171715`) persisted in `localStorage`, native CSS View Transitions, scroll-spy chapter ticker, subtle fade-rise reveals, count-up metrics, interactive hero code pillars, connected 2014–2026 legacy timeline, and a keyboard-navigable **Quick Index** (`Ctrl+K` / `Cmd+K`). All motion respects `prefers-reduced-motion`.
+
+## Pages & Routing
+
+Zero-dependency hash routing (`#/...`) works on any static host with zero rewrite rules:
+
+| Page | Route | Highlights |
+| --- | --- | --- |
+| Home | `#/` | Interactive Hero panel, Impact numbers, Legacy era explorer, Teams & Cohorts, interactive Achievements proof swapper, Work & 5-Division Explorer, live Events & Archive, Partner footer |
+| Work & Divisions | `#/work` | All 5 divisions with campus photos & cadence, proof highlights, filterable member projects updated live from Admin Studio |
+| Partner With Us | `#/partner` | Company quick-facts, 5 interactive partnership tracks that pre-fill the inquiry modal, 3-step start, Adama campus visit details & Maps link |
+| Admin Studio | `#/admin` | Zero-code manager for **Events** and **Club Projects**: 1-click demo entry, drag-and-drop photo uploader + campus presets, search/filters, live card previews, **Save & Publish**, JSON export/import & reset |
+
+## Run Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local address Vite prints, usually http://localhost:5173.
-
-## Check and build
+Verify types and build:
 
 ```bash
 npm run typecheck
@@ -34,74 +49,31 @@ npm run build
 npm run preview
 ```
 
+## Admin Studio Walkthrough
+
+1. Open `#/admin` (or click **Admin Studio** in the footer or `⌘K` Quick Index).
+2. Enter demo code `csec-demo` or click **Auto-fill & enter →**.
+3. On the **Events** tab, click **+ Add event** (or edit an existing event).
+4. Fill plain fields, drop a photo (or select a campus preset thumbnail), and check the live visitor preview.
+5. Click **Save & Publish** to push live to the homepage immediately—or **Save draft** to batch multiple edits before pressing **Publish**.
+6. Switch to **Club Projects** to edit verified descriptions, stack tags, division assignments, and live URLs for projects shown on Home and `#/work`.
+7. Use **Export / Import (JSON)** for backups and **Reset** to restore seed records at any time.
+
+### Honest Limits of the Demo
+
+- Published events and projects persist in **this browser's `localStorage` only**. Other visitors will not see edits until a shared backend / CMS is connected.
+- The demo sign-in (`csec-demo`) is intentionally public for judging and is **not production security**. A live deployment must enforce server-side authentication for approved officers.
+- No secrets, API keys, or private member records are stored in this repository.
+
 ## Deploy
 
-Any static host works. No environment variables, no server, no rewrite rules needed, because routing lives in the hash part of the link.
+Any static host works out of the box (`npm run build` → `dist/`):
+- Vercel (Vite preset)
+- Netlify
+- Cloudflare Pages
+- GitHub Pages
 
-- Vercel: import the repo, framework preset Vite, build command `npm run build`, output directory `dist`.
-- Netlify: build command `npm run build`, publish directory `dist`.
-- Cloudflare Pages: build command `npm run build`, build output directory `dist`.
+## Credit & License
 
-Deploy the built site, then test the live link on a phone and on a computer before submitting.
-
-## Admin demo walkthrough
-
-The admin demo proves a club member with no coding experience can update the site. It is a demo, and its limits are stated below.
-
-1. Open `#/admin` (or the Admin demo link in the footer or mobile menu).
-2. Sign in with the demo code shown on the sign-in screen: `csec-demo`. The code is public on purpose so judges can enter. It is not real security.
-3. Press **Add event**. Fill in title, date, category, place, and a short summary. Choose **Upcoming** or **Past archive**.
-4. Press **Upload photo** and pick a photo. It is shrunk in the browser, so large phone photos are fine.
-5. Check the **Preview**. It is the exact card visitors will see.
-6. Use the **Visible on the site** toggle to show or hide the event.
-7. Press **Save to list**. Nothing is live yet.
-8. Press **Publish**. The status changes from "Unpublished changes" to "Everything published".
-9. Open the home page and scroll to **Events**. Your event is live there.
-
-In the list you can also **Edit**, **Hide** or **Show**, move events **Up** and **Down**, and **Delete**. Every change needs a Publish press before visitors see it.
-
-### Backups
-
-- **Export events (JSON)** downloads the current list as `csec-astu-events.json`. Keep it as a backup, or share it with a teammate.
-- **Import events (JSON)** loads an exported file into the list. Press Publish to make it live.
-- **Reset to original events** replaces everything with the original placeholder events.
-- The original events also live in code at `src/data/events.ts` (the `SEED_EVENTS` list), so the site always has a safe fallback.
-
-### Honest limits of the admin demo
-
-- Published events save in **this browser only** (localStorage). Other visitors do not see them. A shared backend is the next step for the real site.
-- The sign-in is a **demo code shown on screen**, not security. A real deployment needs secure sign-in for approved people only, with the check done on a server, never in page code.
-- Photos are stored inside the browser as data. Very large lists of photos can fill browser storage. Export a backup before big changes.
-
-## Editing content
-
-- Events: use the admin demo, or edit `SEED_EVENTS` in `src/data/events.ts`.
-- Divisions, achievements, projects, partner options, and visit details: `src/data/content.ts`.
-- Homepage sections: `src/components/` (Hero, Impact, Legacy, People, Achievements, Work, Events, Partner).
-- Photos: `public/images/`. Replace a file and keep the same name, or update the path in code.
-- Colors, fonts, and layout: `src/styles.css`. The palette is cream, ink, and bronze, with serif headings.
-
-## Content that still needs the team
-
-These are flagged honestly so nothing unverified goes live by accident:
-
-- **Project copy needed.** Meri AI, CampusFix, Qesem, HackScore-AI, and colleges.astu.edu.et show a neutral line only ("Built by club members. Project details to be confirmed by the team."). The team must write and verify a real summary for each project before claiming more.
-- **Division names to confirm.** Development, Competitive Programming, Cybersecurity, AI and Data, and Design and Media still need club confirmation.
-- **Placeholder people, milestones, and events.** Homepage profiles, legacy milestones, and the seed events are marked as placeholders in the copy. Replace them with verified club content, real names, and real dates.
-- **Photo permission pending.** Photos are real club photos. Confirm club permission before public go-live, credit CSEC ASTU, and remove any photo the club asks to remove.
-- **Partner email is a placeholder.** Inquiries copy to the clipboard or open an email to partnerships@csec-astu.org. Connect a real inbox or form service before launch.
-- **Hidden on purpose.** One event and one alumni spotlight from the content seed stay off the public site until the club and the person give permission. Do not publish them early.
-
-## Team checklist for January 3, 2027
-
-- [ ] Live link deployed and tested on a phone and a computer
-- [ ] GitHub repo public, with real commits from every team member
-- [ ] Home, Work and Divisions, and Partner pages checked end to end
-- [ ] Admin demo tested: sign in, add event with photo, preview, publish, see it on home
-- [ ] Verified bios and photos for every person shown, with permission
-- [ ] Project summaries written and verified by the team
-- [ ] Division names confirmed by the club
-- [ ] Club photo permission confirmed
-- [ ] Real partner contact inbox connected
-- [ ] 3-minute demo video recorded (script in `DEMO-SCRIPT.md`)
-- [ ] This README updated with the live link and repo link
+- Built by [Kanzu11](https://github.com/Kanzu11) for the CSEC ASTU Portfolio Challenge.
+- Verify club permission for all published photos, individual bios, and final project write-ups before public launch on `csec-astu.org`.

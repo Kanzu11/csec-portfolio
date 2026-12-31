@@ -17,7 +17,7 @@ interface HeroMode {
 const HERO_MODES: HeroMode[] = [
   {
     id: "algorithms",
-    label: "01 // ALGORITHMS",
+    label: "Algorithms",
     file: "dijkstra.cpp",
     note: "ETCPC Regional Host • ICPC Training",
     lines: [
@@ -38,7 +38,7 @@ const HERO_MODES: HeroMode[] = [
   },
   {
     id: "infrastructure",
-    label: "02 // INFRASTRUCTURE",
+    label: "Campus Systems",
     file: "colleges_portal.ts",
     note: "Live Campus Software • colleges.astu.edu.et",
     lines: [
@@ -57,7 +57,7 @@ const HERO_MODES: HeroMode[] = [
   },
   {
     id: "security",
-    label: "03 // SECURITY",
+    label: "Security",
     file: "ctf_audit.py",
     note: "3rd Place • Ethio telecom CTF",
     lines: [
@@ -92,20 +92,20 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="eyebrow hero-in" style={{ animationDelay: "50ms" }}>
-            COMPUTER SCIENCE &amp; ENGINEERING CLUB // ASTU
+            COMPUTER SCIENCE &amp; ENGINEERING CLUB • ASTU
           </p>
           <h1>
             <span className="hero-line" style={{ animationDelay: "140ms" }}>
               12 Years of Building
             </span>
             <span className="hero-line" style={{ animationDelay: "250ms" }}>
-              the <em className="serif-italic">Future.</em>
+              the Future.
             </span>
           </h1>
           <p className="hero-lede hero-in" style={{ animationDelay: "370ms" }}>
-            An established student-led engineering institution at Adama Science and Technology
-            University—developing technical talent, advancing competitive programming, and
-            shipping software used across campus.
+            Founded in 2014 at Adama Science and Technology University, CSEC ASTU develops
+            software engineers, trains national competitive programming finalists, and ships
+            production digital infrastructure for our campus.
           </p>
           <div className="hero-actions hero-in" style={{ animationDelay: "480ms" }}>
             <a className="btn btn-dark" href="#legacy">

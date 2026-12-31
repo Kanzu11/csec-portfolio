@@ -22,34 +22,34 @@ export const DIVISIONS: Division[] = [
   {
     id: "development",
     title: "Development",
-    tag: "WEB // MOBILE // INFRA",
-    cadence: "Weekly code clinics & build sprints",
+    tag: "WEB • MOBILE • INFRASTRUCTURE",
+    cadence: "Weekly architecture clinics and build sprints",
     summary:
-      "Web, mobile, and product engineering. Members design, build, and ship real software for the campus and beyond.",
+      "Web, mobile, and product engineering. Members design, build, and maintain production software serving the university and wider community.",
     responsibilities:
-      "Architects and maintains campus web applications, shared design systems, and open-source club repositories.",
+      "Architects and maintains campus web applications, shared interface libraries, and open-source club repositories with peer code review.",
     activities:
-      "Code review clinics, architecture workshops, and semester-long team build sprints.",
+      "Code review clinics, systems architecture workshops, and semester-long team build sprints.",
     contribution:
-      "Engineered colleges.astu.edu.et and student-facing digital tooling used across departments.",
+      "Engineered colleges.astu.edu.et and student-facing digital tools relied on across academic departments.",
     image: "/images/hackfest-award.jpg",
     alt: "Award presentation in front of a CSEC ASTU hackfest banner",
-    caption: "Award presentation at a CSEC ASTU hackfest",
+    caption: "Award presentation at a CSEC ASTU HackFest",
     position: "50% 32%",
   },
   {
     id: "competitive-programming",
     title: "Competitive Programming",
-    tag: "ALGORITHMS // ETCPC // ICPC",
-    cadence: "Twice-weekly contest drills",
+    tag: "ALGORITHMS • ETCPC • ICPC",
+    cadence: "Twice-weekly contest drills and review",
     summary:
-      "Algorithms under pressure. The division behind our ETCPC hosting and the road toward the ICPC.",
+      "Algorithmic problem-solving under pressure. This division anchors our ETCPC regional hosting and prepares teams for ICPC advancement.",
     responsibilities:
-      "Trains ASTU contest teams in algorithms, data structures, and rigorous problem-solving under time constraints.",
+      "Trains ASTU contest teams in data structures, graph and dynamic programming techniques, and disciplined problem analysis under time constraints.",
     activities:
-      "Weekly algorithm clinics, mock ICPC qualifiers, problem-setting workshops, and national contest preparation.",
+      "Structured algorithm clinics, mock ICPC qualifiers, problem-setting workshops, and national contest simulations.",
     contribution:
-      "Hosts ETCPC at ASTU and prepares student teams qualifying for ICPC regional and global stages.",
+      "Hosts the Ethiopian Collegiate Programming Contest at ASTU and prepares student teams for regional and international stages.",
     image: "/images/etcpc-contest.jpg",
     alt: "University teams competing at workstations in the ETCPC contest hall at ASTU",
     caption: "ETCPC programming contest hall at ASTU",
@@ -58,16 +58,16 @@ export const DIVISIONS: Division[] = [
   {
     id: "cybersecurity",
     title: "Cybersecurity",
-    tag: "CTF // SYSTEMS // DEFENSE",
-    cadence: "Weekly CTF labs & security reviews",
+    tag: "CTF • SYSTEMS • DEFENSE",
+    cadence: "Weekly CTF labs and security reviews",
     summary:
-      "Capture the flag, systems thinking, and practical defense. Members actively place on national CTF stages.",
+      "Capture-the-flag training, systems analysis, and practical application defense. Club teams regularly represent ASTU on national security stages.",
     responsibilities:
-      "Develops security engineering habits, conducts responsible peer reviews, and represents ASTU in national CTF competitions.",
+      "Builds secure engineering habits across cohorts, conducts peer reviews of web services, and prepares competitive CTF rosters.",
     activities:
-      "Web exploitation and cryptography labs, Linux hardening sessions, and live CTF simulations.",
+      "Web exploitation and cryptography labs, Linux hardening workshops, and timed team defense exercises.",
     contribution:
-      "Secured a 3rd place finish at the Ethio telecom CTF and raises security standards across club projects.",
+      "Earned a third-place finish at the Ethio telecom CTF and raises security awareness across every club software project.",
     image: "/images/club-collage.jpg",
     alt: "Collage of CSEC ASTU club activities and sessions",
     caption: "Club sessions, labs, and competition snapshots",
@@ -76,16 +76,16 @@ export const DIVISIONS: Division[] = [
   {
     id: "ai-and-data",
     title: "AI and Data",
-    tag: "ML // DATA // APPLIED RESEARCH",
-    cadence: "Weekly paper & notebook sessions",
+    tag: "ML • DATA • APPLIED RESEARCH",
+    cadence: "Weekly reading groups and lab sessions",
     summary:
-      "Machine learning, data pipelines, and applied research—from campus challenges to national competitions.",
+      "Machine learning, data engineering, and applied research—connecting academic foundations with practical campus and national problem sets.",
     responsibilities:
-      "Explores practical machine learning, data evaluation, and responsible AI integration inside member initiatives.",
+      "Evaluates practical machine learning workflows, data pipelines, and responsible AI integration inside student-built platforms.",
     activities:
-      "Model evaluation workshops, reading groups, dataset curation, and hackathon prototyping.",
+      "Model evaluation clinics, technical paper discussions, dataset curation, and rapid prototyping for hackathons.",
     contribution:
-      "Supports applied AI student builds including campus assistants and evaluation prototypes.",
+      "Drives applied AI initiatives across campus, including student guidance systems and structured event-scoring tools.",
     image: "/images/club-session.jpg",
     alt: "CSEC ASTU member speaking to seated members during a club session",
     caption: "CSEC ASTU members in technical session on campus",
@@ -94,16 +94,16 @@ export const DIVISIONS: Division[] = [
   {
     id: "design-and-media",
     title: "Design and Media",
-    tag: "UI/UX // BRAND // STORY",
-    cadence: "Weekly design critiques & event coverage",
+    tag: "UI/UX • BRAND • EDITORIAL",
+    cadence: "Weekly design critiques and event coverage",
     summary:
-      "Interfaces, visual identity, and editorial storytelling—the team that makes engineering work clear and visible.",
+      "Product interfaces, visual identity, and documentation—ensuring the club's engineering work is clear, accessible, and credibly presented.",
     responsibilities:
-      "Crafts product interfaces, accessibility standards, event branding, and documentation of club milestones.",
+      "Establishes interface systems, accessibility standards, event visual identity, and archival documentation of club milestones.",
     activities:
-      "Figma component critiques, usability testing, photography, and post-event visual archives.",
+      "Design critiques, usability walkthroughs, photography, and post-event publication archives.",
     contribution:
-      "Gives CSEC ASTU a recognizable editorial voice for partners, sponsors, and incoming cohorts.",
+      "Gives CSEC ASTU a cohesive public presence for industry partners, sponsors, faculty, and incoming student cohorts.",
     image: "/images/club-group.jpg",
     alt: "CSEC ASTU members gathered for a group photo",
     caption: "CSEC ASTU members gathered on campus in Adama",
@@ -126,11 +126,11 @@ export interface Achievement {
 export const ACHIEVEMENTS: Achievement[] = [
   {
     id: "etcpc-host",
-    tag: "MILESTONE // VERIFIED",
+    tag: "MILESTONE • VERIFIED",
     subtitle: "Adama Science and Technology University",
     title: "ETCPC Regional Host",
     summary:
-      "We host the Ethiopian Collegiate Programming Contest at ASTU—Ethiopia's pathway toward the ICPC. Coordinating national algorithmic contests requires judges, systems infrastructure, and disciplined execution run by our members.",
+      "We host the Ethiopian Collegiate Programming Contest at ASTU—Ethiopia's official pathway toward the ICPC. Running a national contest demands reliable systems, rigorous judging, and student-led operational discipline.",
     image: "/images/etcpc-contest.jpg",
     alt: "University teams competing at workstations in the ETCPC contest hall at ASTU",
     caption: "University teams competing in the ETCPC hall at ASTU",
@@ -138,11 +138,11 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     id: "hackathons-ctfs",
-    tag: "PODIUM // NATIONAL STAGES",
-    subtitle: "Ethio telecom CTF & Campus HackFest",
+    tag: "NATIONAL PODIUM • CTF & HACKFEST",
+    subtitle: "Ethio telecom CTF and Campus HackFest",
     title: "Hackathons and CTFs",
     summary:
-      "From HackFest hosted on our own campus to a 3rd place finish at the Ethio telecom CTF, CSEC ASTU teams compete in public under strict deadlines and bring verified results home.",
+      "From hosting HackFest on our own campus to securing third place at the Ethio telecom CTF, CSEC ASTU teams compete publicly under strict deadlines and deliver verifiable engineering results.",
     image: "/images/hackfest-award.jpg",
     alt: "Award presentation in front of a CSEC ASTU hackfest banner",
     caption: "Award presentation at a CSEC ASTU HackFest",
@@ -150,53 +150,15 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     id: "real-projects",
-    tag: "DELIVERY // PRODUCTION",
-    subtitle: "Campus & Open Club Infrastructure",
+    tag: "PRODUCTION • CAMPUS SOFTWARE",
+    subtitle: "University Portals and Open Club Projects",
     title: "Real Projects, Real Users",
     summary:
-      "Members ship software the university actually relies on—including work behind colleges.astu.edu.et—alongside open club initiatives built transparently in team repositories.",
+      "Members deliver software the university relies on daily—including engineering behind colleges.astu.edu.et—alongside open initiatives built collaboratively across our technical divisions.",
     image: "/images/club-collage.jpg",
     alt: "Collage of CSEC ASTU club activities and sessions",
     caption: "Highlights from CSEC ASTU build sessions and community gatherings",
     position: "32% 30%",
-  },
-];
-
-export interface Project {
-  id: string;
-  title: string;
-  note: string;
-  href?: string;
-  linkLabel?: string;
-}
-
-export const PROJECTS: Project[] = [
-  {
-    id: "colleges-astu",
-    title: "colleges.astu.edu.et",
-    note: "Unified web directory serving academic colleges and students across ASTU.",
-    href: "https://colleges.astu.edu.et",
-    linkLabel: "Visit the live site",
-  },
-  {
-    id: "meri-ai",
-    title: "Meri AI",
-    note: "Member-built initiative at CSEC ASTU. Detailed summary awaiting team publication.",
-  },
-  {
-    id: "campusfix",
-    title: "CampusFix",
-    note: "Member-built initiative at CSEC ASTU. Detailed summary awaiting team publication.",
-  },
-  {
-    id: "qesem",
-    title: "Qesem",
-    note: "Member-built initiative at CSEC ASTU. Detailed summary awaiting team publication.",
-  },
-  {
-    id: "hackscore-ai",
-    title: "HackScore-AI",
-    note: "Member-built initiative at CSEC ASTU. Detailed summary awaiting team publication.",
   },
 ];
 
@@ -210,41 +172,41 @@ export interface PartnerOption {
 export const PARTNER_OPTIONS: PartnerOption[] = [
   {
     title: "Sponsor a contest or event",
-    track: "SPONSORSHIP // ETCPC & HACKATHONS",
-    body: "Put your name behind the contests and gatherings where ASTU engineers test themselves in public, including ETCPC hosting on our campus.",
-    get: "Visibility with competing teams, brand presence in Adama, and a front-row view of how our members perform under pressure.",
+    track: "SPONSORSHIP • ETCPC & HACKATHONS",
+    body: "Back the national contests and campus hackathons where ASTU engineers prove their skills in public, including ETCPC hosting in Adama.",
+    get: "Prominent recognition with competing teams, on-campus presence, and a direct view of how students solve problems under pressure.",
   },
   {
     title: "Mentor a division",
-    track: "ADVISORY // FIVE DIVISIONS",
-    body: "Pair your engineers with one of our five divisions—from Development to Cybersecurity—for regular clinics and architecture reviews.",
-    get: "Direct relationships with future hires and meaningful influence on the engineering habits they build before graduation.",
+    track: "ADVISORY • FIVE DIVISIONS",
+    body: "Pair your engineering leads with one of our five divisions for recurring technical clinics, code reviews, and career guidance.",
+    get: "Early relationships with high-potential candidates and direct influence on the engineering practices they carry into industry.",
   },
   {
     title: "Judge a hackathon",
-    track: "EVENTS // LIVE PROTOTYPES",
-    body: "Join the judging panel for a campus hackathon and evaluate working software—not slide decks—built by teams under a 48-hour clock.",
-    get: "First look at strong builders in action, with your engineering feedback shaping the final rankings.",
+    track: "EVENTS • LIVE PROTOTYPES",
+    body: "Join the evaluation panel for a campus hackathon and review working software prototypes built by student teams under a 48-hour deadline.",
+    get: "First-hand assessment of strong builders in action, with your team's feedback guiding final project awards.",
   },
   {
     title: "Recruit members and graduates",
-    track: "TALENT // 140+ ACTIVE MEMBERS",
-    body: "Connect with 140+ active members trained across competitive programming, software engineering, security, AI, and design.",
-    get: "Warm introductions to students and alumni who already collaborate in teams and ship real campus software.",
+    track: "TALENT • 140+ ACTIVE MEMBERS",
+    body: "Connect directly with over 140 active members trained across software engineering, competitive programming, cybersecurity, AI, and design.",
+    get: "Curated introductions to students and graduates with demonstrated experience shipping collaborative software.",
   },
   {
     title: "Offer a real project or internship",
-    track: "COLLABORATION // APPLIED BUILDS",
-    body: "Bring a scoped problem from your organization. Club members plan it, build it, and present back with mentors reviewing along the way.",
-    get: "A working prototype, a tested evaluation of potential hires, and a meaningful university partnership story.",
+    track: "COLLABORATION • APPLIED BUILDS",
+    body: "Bring a scoped engineering problem from your organization. A student team designs, builds, and presents the solution with mentor oversight.",
+    get: "A working deliverable, a practical evaluation of prospective hires, and a lasting university partnership.",
   },
 ];
 
 export const PARTNER_HEADING =
-  "Partner with the room where Ethiopia's next engineers learn to ship.";
+  "Work directly with ASTU’s strongest student engineers.";
 
 export const PARTNER_SUMMARY =
-  "Sponsor a contest, mentor a division, judge a hackathon, or recruit from 140+ active members at ASTU. One conversation is enough to start.";
+  "Recruit across five technical divisions, sponsor national programming contests, mentor semester cohorts, or scope an applied engineering project with 140+ active builders in Adama.";
 
 export const VISIT = {
   heading: "Find us in Adama at ASTU.",

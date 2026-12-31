@@ -12,9 +12,9 @@ const LINKS = [
 ];
 
 const ROUTE_TICKERS: Record<Exclude<Route, "home">, string> = {
-  work: "DIRECTORY // WORK & FIVE TECHNICAL DIVISIONS",
-  partner: "PARTNERSHIPS // FIVE WAYS TO COLLABORATE WITH ASTU",
-  admin: "ADMIN STUDIO // ZERO-CODE EVENTS & PROJECT PUBLISHING",
+  work: "WORK & DIVISIONS • FIVE TECHNICAL TRACKS",
+  partner: "PARTNERSHIPS • COLLABORATE WITH CSEC ASTU",
+  admin: "ADMIN STUDIO • EVENTS & PROJECT MANAGEMENT",
 };
 
 export default function Header({

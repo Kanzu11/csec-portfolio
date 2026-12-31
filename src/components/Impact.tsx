@@ -3,7 +3,7 @@ import SectionHead from "./SectionHead";
 
 const STATS = [
   {
-    label: "CONTINUITY // EST. 2014",
+    label: "CONTINUITY • EST. 2014",
     value: 12,
     suffix: "",
     title: "Years of History",
@@ -11,7 +11,7 @@ const STATS = [
     bronze: false,
   },
   {
-    label: "CURRENT COHORT // ASTU",
+    label: "CURRENT COHORT • ASTU",
     value: 140,
     suffix: "+",
     title: "Active Members",
@@ -19,7 +19,7 @@ const STATS = [
     bronze: false,
   },
   {
-    label: "CUMULATIVE REACH // ALUMNI",
+    label: "CUMULATIVE REACH • ALUMNI",
     value: 500,
     suffix: "+",
     title: "Members Over the Years",
@@ -30,17 +30,17 @@ const STATS = [
 
 const PROOF = [
   {
-    label: "NATIONAL HOST // VERIFIED",
+    label: "NATIONAL HOST • VERIFIED",
     title: "ETCPC Regional Host",
     body: "Organizing the Ethiopian Collegiate Programming Contest at ASTU with student-run judging and systems.",
   },
   {
-    label: "GLOBAL STAGE // ICPC",
+    label: "GLOBAL STAGE • ICPC",
     title: "ICPC Finalists",
     body: "CSEC ASTU teams advancing along Ethiopia's pathway to International Collegiate Programming Contest finals.",
   },
   {
-    label: "PODIUM FINISHES // PUBLIC",
+    label: "PODIUM FINISHES • PUBLIC",
     title: "Hackathons & CTF Results",
     body: "Recognized campus engineering teams including HackFest and 3rd place at the Ethio telecom CTF.",
   },

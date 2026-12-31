@@ -6,14 +6,14 @@ export interface ChapterMeta {
 }
 
 const CHAPTERS: ChapterMeta[] = [
-  { id: "top", label: "01 // OVERVIEW — ADAMA SCIENCE & TECHNOLOGY UNIVERSITY" },
-  { id: "impact", label: "02 // IMPACT — 12 YEARS IN NUMBERS" },
-  { id: "legacy", label: "03 // LEGACY — 2014 TO 2026" },
-  { id: "people", label: "04 // PEOPLE — LEADERSHIP & ALUMNI" },
-  { id: "achievements", label: "05 // ACHIEVEMENTS — VERIFIED MILESTONES" },
-  { id: "work", label: "06 // WORK — PROJECTS & FIVE DIVISIONS" },
-  { id: "events", label: "07 // EVENTS — WORKSHOPS & CONTESTS" },
-  { id: "partner", label: "08 // PARTNER — BUILD WITH CSEC ASTU" },
+  { id: "top", label: "01 — OVERVIEW • ADAMA SCIENCE & TECHNOLOGY UNIVERSITY" },
+  { id: "impact", label: "02 — IMPACT • TWELVE YEARS IN NUMBERS" },
+  { id: "legacy", label: "03 — LEGACY • 2014 TO 2026" },
+  { id: "people", label: "04 — PEOPLE • LEADERSHIP, COHORTS & ALUMNI" },
+  { id: "achievements", label: "05 — ACHIEVEMENTS • VERIFIED TRACK RECORD" },
+  { id: "work", label: "06 — OUR WORK • CAMPUS SOFTWARE & DIVISIONS" },
+  { id: "events", label: "07 — EVENTS • WORKSHOPS, CONTESTS & ARCHIVE" },
+  { id: "partner", label: "08 — PARTNER • COLLABORATE WITH CSEC ASTU" },
 ];
 
 /**

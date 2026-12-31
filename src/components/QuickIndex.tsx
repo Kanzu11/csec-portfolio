@@ -25,23 +25,23 @@ export default function QuickIndex({
 
   const items: IndexItem[] = useMemo(
     () => [
-      { id: "ch-top", group: "Chapters", title: "Overview & Hero", meta: "01 // HOME", action: () => onNavigate("#/") },
-      { id: "ch-impact", group: "Chapters", title: "Twelve Years in Numbers", meta: "02 // IMPACT", action: () => onNavigate("#impact") },
-      { id: "ch-legacy", group: "Chapters", title: "Legacy Timeline (2014–2026)", meta: "03 // LEGACY", action: () => onNavigate("#legacy") },
-      { id: "ch-people", group: "Chapters", title: "Leadership, Alumni & Crew", meta: "04 // PEOPLE", action: () => onNavigate("#people") },
-      { id: "ch-achievements", group: "Chapters", title: "Verified Milestones", meta: "05 // PROOF", action: () => onNavigate("#achievements") },
-      { id: "ch-work", group: "Chapters", title: "Projects & Division Explorer", meta: "06 // WORK", action: () => onNavigate("#work") },
-      { id: "ch-events", group: "Chapters", title: "Workshops, Contests & Archive", meta: "07 // EVENTS", action: () => onNavigate("#events") },
+      { id: "ch-top", group: "Chapters", title: "Overview & Hero", meta: "01 • HOME", action: () => onNavigate("#/") },
+      { id: "ch-impact", group: "Chapters", title: "Twelve Years in Numbers", meta: "02 • IMPACT", action: () => onNavigate("#impact") },
+      { id: "ch-legacy", group: "Chapters", title: "Legacy Timeline (2014–2026)", meta: "03 • LEGACY", action: () => onNavigate("#legacy") },
+      { id: "ch-people", group: "Chapters", title: "Leadership, Alumni & Cohorts", meta: "04 • PEOPLE", action: () => onNavigate("#people") },
+      { id: "ch-achievements", group: "Chapters", title: "Verified Achievements", meta: "05 • PROOF", action: () => onNavigate("#achievements") },
+      { id: "ch-work", group: "Chapters", title: "Projects & Division Explorer", meta: "06 • WORK", action: () => onNavigate("#work") },
+      { id: "ch-events", group: "Chapters", title: "Workshops, Contests & Archive", meta: "07 • EVENTS", action: () => onNavigate("#events") },
 
       { id: "pg-work", group: "Pages", title: "Work & Divisions Directory", meta: "#/work", action: () => onNavigate("#/work") },
       { id: "pg-partner", group: "Pages", title: "Partner With Us", meta: "#/partner", action: () => onNavigate("#/partner") },
-      { id: "pg-admin", group: "Pages", title: "Zero-Code Admin Studio", meta: "#/admin", action: () => onNavigate("#/admin") },
+      { id: "pg-admin", group: "Pages", title: "Admin Studio", meta: "#/admin", action: () => onNavigate("#/admin") },
 
       { id: "div-dev", group: "Divisions", title: "Development", meta: "WEB & INFRA", action: () => onNavigate("#/work") },
-      { id: "div-cp", group: "Divisions", title: "Competitive Programming", meta: "ETCPC // ICPC", action: () => onNavigate("#/work") },
+      { id: "div-cp", group: "Divisions", title: "Competitive Programming", meta: "ETCPC • ICPC", action: () => onNavigate("#/work") },
       { id: "div-cyber", group: "Divisions", title: "Cybersecurity", meta: "CTF & DEFENSE", action: () => onNavigate("#/work") },
       { id: "div-ai", group: "Divisions", title: "AI and Data", meta: "ML & RESEARCH", action: () => onNavigate("#/work") },
-      { id: "div-design", group: "Divisions", title: "Design and Media", meta: "UI & STORY", action: () => onNavigate("#/work") },
+      { id: "div-design", group: "Divisions", title: "Design and Media", meta: "UI & EDITORIAL", action: () => onNavigate("#/work") },
 
       { id: "act-inquiry", group: "Actions", title: "Start a Partnership Inquiry", meta: "OPEN DIALOG", action: onOpenInquiry },
     ],
@@ -156,7 +156,7 @@ export default function QuickIndex({
 
         <div className="quick-foot">
           <span>↑↓ Navigate • ↵ Jump</span>
-          <span>CSEC ASTU // INDEX</span>
+          <span>CSEC ASTU • INDEX</span>
         </div>
       </div>
     </div>

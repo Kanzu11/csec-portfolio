@@ -8,7 +8,7 @@ export default function ProjectCard({ project }: { project: ClubProject }) {
   return (
     <article className="project-card">
       <p className="card-label">
-        {project.status || "CLUB PROJECT"} // {project.division.toUpperCase()}
+        {project.status || "CLUB PROJECT"} • {project.division.toUpperCase()}
       </p>
       <h3>{project.title || "Untitled project"}</h3>
       <p className="card-body">{project.summary}</p>
@@ -23,7 +23,7 @@ export default function ProjectCard({ project }: { project: ClubProject }) {
       )}
       <div className="project-foot-wrap">
         <p className="project-foot">
-          <span>CSEC ASTU // {project.division}</span>
+          <span>CSEC ASTU • {project.division}</span>
           {project.href ? (
             <a href={project.href} target="_blank" rel="noreferrer">
               {project.linkLabel || "Visit Live Project"}{" "}
@@ -32,7 +32,7 @@ export default function ProjectCard({ project }: { project: ClubProject }) {
               </span>
             </a>
           ) : (
-            <span>Open Club Initiative</span>
+            <span>Club Project</span>
           )}
         </p>
       </div>

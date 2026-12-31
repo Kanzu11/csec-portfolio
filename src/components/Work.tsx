@@ -65,7 +65,7 @@ export default function Work() {
                 ))}
               </div>
               <p className="mono-line">
-                DIVISION // {featured.division.toUpperCase()}
+                DIVISION: {featured.division.toUpperCase()}
               </p>
               <p className="featured-links">
                 {featured.href && (
@@ -97,7 +97,7 @@ export default function Work() {
                 data-reveal-delay={i * 80}
               >
                 <p className="card-label">
-                  {project.status} // {project.division.toUpperCase()}
+                  {project.status} • {project.division.toUpperCase()}
                 </p>
                 <h3>{project.title}</h3>
                 <p className="card-body">{project.summary}</p>
@@ -110,7 +110,7 @@ export default function Work() {
                 </div>
                 <div className="project-foot-wrap">
                   <p className="project-foot">
-                    <span>CSEC ASTU Member Build</span>
+                    <span>CSEC ASTU Engineering</span>
                     {project.href ? (
                       <a href={project.href} target="_blank" rel="noreferrer">
                         {project.linkLabel || "Open ↗"}
@@ -128,10 +128,10 @@ export default function Work() {
         <div className="division-explorer" data-reveal>
           <div className="division-explorer-head">
             <p className="card-label" style={{ margin: 0 }}>
-              DIVISION EXPLORER // ALL {DIVISIONS.length} DIVISIONS
+              DIVISION EXPLORER • FIVE SPECIALIZED TRACKS
             </p>
             <a className="events-manage-link" href="#/work">
-              View full division directory →
+              Explore full directory →
             </a>
           </div>
           <div className="division-tabs" role="tablist" aria-label="Technical divisions">

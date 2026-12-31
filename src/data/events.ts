@@ -1,7 +1,6 @@
 /**
  * Shared events data for the public site and Admin Studio.
- * Published updates save in localStorage under EVENTS_STORAGE_KEY so
- * non-coders can preview and publish changes instantly in this browser.
+ * Storage key bumped to v2 so browsers load the refreshed copy cleanly.
  */
 
 export type EventKind = "upcoming" | "past";
@@ -12,7 +11,7 @@ export interface ClubEvent {
   kind: EventKind;
   /** Short category shown on the card, for example WORKSHOP. */
   label: string;
-  /** ISO date (YYYY-MM-DD), or empty while waiting for final schedule confirmation. */
+  /** ISO date (YYYY-MM-DD), or empty while awaiting final date confirmation. */
   date: string;
   /** Human readable date label shown on the card. */
   dateLabel: string;
@@ -23,7 +22,7 @@ export interface ClubEvent {
   visible: boolean;
 }
 
-export const EVENTS_STORAGE_KEY = "csec-astu-published-events-v1";
+export const EVENTS_STORAGE_KEY = "csec-astu-published-events-v2";
 
 export const SEED_EVENTS: ClubEvent[] = [
   {
@@ -35,7 +34,7 @@ export const SEED_EVENTS: ClubEvent[] = [
     dateLabel: "Semester Schedule",
     place: "ASTU LAB",
     summary:
-      "Hands-on technical session led by division mentors covering backend systems, deployments, and team code review habits.",
+      "Practical technical session led by division mentors covering backend architecture, deployment reliability, and team code review standards.",
     image: null,
     visible: true,
   },
@@ -48,7 +47,7 @@ export const SEED_EVENTS: ClubEvent[] = [
     dateLabel: "Annual Flagship",
     place: "MAIN HALL",
     summary:
-      "48-hour build sprint bringing together ASTU divisions and industry judges around campus and regional technology challenges.",
+      "A 48-hour build sprint bringing student divisions and industry judges together to deliver working prototypes for regional technology challenges.",
     image: null,
     visible: true,
   },
@@ -61,7 +60,7 @@ export const SEED_EVENTS: ClubEvent[] = [
     dateLabel: "National Archive",
     place: "ASTU",
     summary:
-      "University teams from across Ethiopia competed on campus in the collegiate programming contest pathway toward ICPC.",
+      "University teams from across Ethiopia competed on campus in the collegiate programming contest serving as the national pathway toward ICPC.",
     image: "/images/etcpc-contest.jpg",
     visible: true,
   },
@@ -74,7 +73,7 @@ export const SEED_EVENTS: ClubEvent[] = [
     dateLabel: "Division Cohort",
     place: "ASTU LAB",
     summary:
-      "Intensive algorithm training series preparing incoming members and contest candidates for mock qualifiers.",
+      "Focused algorithm training series preparing incoming members and contest candidates for mock qualifiers and national rounds.",
     image: "/images/club-session.jpg",
     visible: true,
   },
@@ -101,14 +100,12 @@ function isClubEvent(value: unknown): value is ClubEvent {
   );
 }
 
-/** Parse and validate an unknown value as an events list, or return null. */
 export function parseEvents(value: unknown): ClubEvent[] | null {
   if (!Array.isArray(value)) return null;
   if (!value.every(isClubEvent)) return null;
   return cloneEvents(value);
 }
 
-/** Published events saved by Admin Studio in this browser, or null. */
 export function loadPublishedEvents(): ClubEvent[] | null {
   try {
     const raw = window.localStorage.getItem(EVENTS_STORAGE_KEY);
@@ -119,7 +116,6 @@ export function loadPublishedEvents(): ClubEvent[] | null {
   }
 }
 
-/** Save the published list. Throws if browser storage is full. */
 export function savePublishedEvents(events: ClubEvent[]): void {
   window.localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(events));
 }
@@ -132,13 +128,11 @@ export function clearPublishedEvents(): void {
   }
 }
 
-/** Events the public site shows: published list if present, else the seed. */
 export function getPublicEvents(): ClubEvent[] {
   const events = loadPublishedEvents() ?? cloneEvents(SEED_EVENTS);
   return events.filter((event) => event.visible);
 }
 
-/** Format an ISO date (YYYY-MM-DD) as a readable label, for example 14 February 2027. */
 export function formatDateLabel(isoDate: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
   if (!match) return "Schedule TBA";
