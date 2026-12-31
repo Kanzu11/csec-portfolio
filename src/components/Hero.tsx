@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
+import CsecLogo from "./CsecLogo";
 
 interface CodeLine {
   text: string;
@@ -83,9 +84,63 @@ const METRICS = [
   { value: "ETCPC", label: "Regional Host" },
 ];
 
+function ModeIcon({ id }: { id: string }) {
+  if (id === "algorithms") {
+    return (
+      <svg className="hero-tab-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <circle cx="3" cy="8" r="1.8" />
+        <circle cx="12.5" cy="3.5" r="1.8" />
+        <circle cx="12.5" cy="12.5" r="1.8" />
+        <path d="M4.6 7.1 10.9 4.4M4.6 8.9l6.3 2.7" />
+      </svg>
+    );
+  }
+  if (id === "infrastructure") {
+    return (
+      <svg className="hero-tab-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <rect x="2" y="2.5" width="12" height="4.5" rx="1" />
+        <rect x="2" y="9" width="12" height="4.5" rx="1" />
+        <circle cx="5" cy="4.75" r="0.8" fill="currentColor" stroke="none" />
+        <circle cx="5" cy="11.25" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="hero-tab-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M8 1.8 13 3.7v4c0 3.2-2.1 5.4-5 6.5-2.9-1.1-5-3.3-5-6.5v-4L8 1.8Z" />
+      <path d="m6 8 1.4 1.4L10.3 6.5" />
+    </svg>
+  );
+}
+
 export default function Hero() {
   const [modeIndex, setModeIndex] = useState(0);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
   const mode = HERO_MODES[modeIndex];
+
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = panelRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      el.style.setProperty("--px", nx.toFixed(3));
+      el.style.setProperty("--py", ny.toFixed(3));
+    });
+  };
+
+  const handlePointerLeave = () => {
+    const el = panelRef.current;
+    if (!el) return;
+    cancelAnimationFrame(rafRef.current);
+    el.style.setProperty("--px", "0");
+    el.style.setProperty("--py", "0");
+  };
 
   return (
     <section className="hero" id="top">
@@ -129,8 +184,11 @@ export default function Hero() {
         </div>
 
         <div
+          ref={panelRef}
           className="hero-panel hero-panel-in"
-          aria-label="CSEC ASTU wordmark over a photo of club members and interactive technical code tracks"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
+          aria-label="CSEC ASTU stacked emblem over a campus photograph and interactive code tracks"
         >
           <img
             className="hero-photo"
@@ -143,6 +201,7 @@ export default function Hero() {
             decoding="async"
           />
           <span className="hero-photo-shade" aria-hidden="true" />
+          <span className="hero-code-scan" key={`scan-${mode.id}`} aria-hidden="true" />
 
           <div className="hero-code" key={mode.id} aria-hidden="true">
             {mode.lines.map((line, i) => (
@@ -167,7 +226,8 @@ export default function Hero() {
                   className={`hero-mode-tab${i === modeIndex ? " is-active" : ""}`}
                   onClick={() => setModeIndex(i)}
                 >
-                  {item.label}
+                  <ModeIcon id={item.id} />
+                  <span>{item.label}</span>
                 </button>
               ))}
             </div>
@@ -175,34 +235,14 @@ export default function Hero() {
           </div>
 
           <div className="hero-panel-center">
-            <p className="hero-wordmark" aria-hidden="true">
-              <span className="word-outline">
-                {"CSEC".split("").map((letter, i) => (
-                  <span
-                    className="word-letter"
-                    key={i}
-                    style={{ animationDelay: `${420 + i * 75}ms` }}
-                  >
-                    {letter}
-                  </span>
-                ))}
-              </span>
-              <span className="word-filled">
-                {"ASTU".split("").map((letter, i) => (
-                  <span
-                    className="word-letter"
-                    key={i}
-                    style={{ animationDelay: `${720 + i * 75}ms` }}
-                  >
-                    {letter}
-                  </span>
-                ))}
-              </span>
-            </p>
+            <div className="hero-logo-stage">
+              <CsecLogo variant="hero" />
+            </div>
           </div>
 
           <div className="hero-panel-bottom">
             <p className="hero-panel-foot" aria-hidden="true">
+              <span className="hero-live-dot" />
               EST. 2014 <span>•</span> ADAMA, ETHIOPIA <span className="code-caret" />
             </p>
             <p className="hero-panel-note" key={mode.note}>

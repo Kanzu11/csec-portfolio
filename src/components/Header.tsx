@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Route } from "../App";
 import type { Theme } from "../hooks/useTheme";
+import CsecLogo from "./CsecLogo";
 
 const LINKS = [
   { label: "Impact", href: "#impact", id: "impact" },
@@ -101,12 +102,7 @@ export default function Header({
           onClick={handleNavClick("#/")}
         >
           <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="30" height="30">
-              <rect width="32" height="32" rx="3" fill="#171715" />
-              <path d="M11 9 L5 16 L11 23" fill="none" stroke="#F2EFE8" strokeWidth="2.4" />
-              <path d="M21 9 L27 16 L21 23" fill="none" stroke="#C59663" strokeWidth="2.4" />
-              <line x1="18" y1="8" x2="14" y2="24" stroke="#F2EFE8" strokeWidth="2" />
-            </svg>
+            <CsecLogo variant="badge" size={34} />
           </span>
           <span className="brand-text">
             <strong>CSEC ASTU</strong>

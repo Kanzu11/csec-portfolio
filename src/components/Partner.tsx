@@ -1,4 +1,5 @@
 import PartnerDialog from "./PartnerDialog";
+import CsecLogo from "./CsecLogo";
 
 const CARDS = [
   {
@@ -68,7 +69,10 @@ export default function Partner({
         </div>
 
         <div className="footer-row">
-          <p>CSEC ASTU • Deka Adi, Adama, Ethiopia</p>
+          <p className="footer-brand">
+            <CsecLogo variant="badge" size={28} />
+            <span>CSEC ASTU • Deka Adi, Adama, Ethiopia</span>
+          </p>
           <p className="footer-links">
             <a href="#/work">Work &amp; Divisions</a>
             <span aria-hidden="true">•</span>

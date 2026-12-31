@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import EventCard from "../components/EventCard";
 import ProjectCard from "../components/ProjectCard";
+import CsecLogo from "../components/CsecLogo";
 import { DIVISIONS } from "../data/content";
 import {
   SEED_EVENTS,
@@ -675,7 +676,7 @@ export default function AdminPage() {
                         <img className="admin-thumb" src={event.image} alt="" />
                       ) : (
                         <span className="admin-thumb admin-thumb-empty" aria-hidden="true">
-                          CSEC
+                          <CsecLogo variant="badge" size={44} />
                         </span>
                       )}
                       <div className="admin-item-copy">

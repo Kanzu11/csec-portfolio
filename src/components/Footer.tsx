@@ -1,10 +1,15 @@
+import CsecLogo from "./CsecLogo";
+
 /** Slim footer for the Work, Partner, and Admin Studio pages. */
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-row footer-row-plain">
-          <p>CSEC ASTU • Deka Adi, Adama, Ethiopia</p>
+          <p className="footer-brand">
+            <CsecLogo variant="badge" size={28} />
+            <span>CSEC ASTU • Deka Adi, Adama, Ethiopia</span>
+          </p>
           <p className="footer-links">
             <a href="#/">Home</a>
             <span aria-hidden="true">•</span>
