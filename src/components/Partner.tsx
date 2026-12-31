@@ -88,8 +88,8 @@ export default function Partner({
           </p>
           <p>
             Built by{" "}
-            <a href="https://github.com/Kanzu11" target="_blank" rel="noreferrer">
-              Kanzu11
+            <a href="https://github.com/Kanzu11/csec-portfolio" target="_blank" rel="noreferrer">
+              A2K team
             </a>{" "}
             •{" "}
             <a href="mailto:partnerships@csec-astu.org">partnerships@csec-astu.org</a>

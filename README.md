@@ -75,5 +75,5 @@ Any static host works out of the box (`npm run build` → `dist/`):
 
 ## Credit & License
 
-- Built by [Kanzu11](https://github.com/Kanzu11) for the CSEC ASTU Portfolio Challenge.
+- Built by [A2K team](https://github.com/Kanzu11/csec-portfolio) for the CSEC ASTU Portfolio Challenge.
 - Verify club permission for all published photos, individual bios, and final project write-ups before public launch on `csec-astu.org`.
