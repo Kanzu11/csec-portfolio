@@ -1,10 +1,16 @@
 import { z } from "zod";
 
+/** An empty line in .env counts as "not set". */
+const optional = <T extends z.ZodType>(schema: T) => z.preprocess((v) => v || undefined, schema.optional());
+
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
   LOG_LEVEL: z.enum(["silent", "error", "warn", "info", "debug"]).default("info"),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  BREVO_API_KEY: optional(z.string()),
+  NOTIFY_FROM: optional(z.email()),
+  NOTIFY_TO: optional(z.email()),
 });
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env) {

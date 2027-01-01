@@ -1,12 +1,19 @@
 import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { createDb } from "./lib/db.js";
+import { brevoNotifier } from "./modules/inquiries/notify.js";
 
 const config = loadConfig();
 const db = createDb(config.DATABASE_URL);
+
+const { BREVO_API_KEY: apiKey, NOTIFY_FROM: from, NOTIFY_TO: to } = config;
+const notify = apiKey && from && to ? brevoNotifier({ apiKey, from, to }) : undefined;
+if (!notify) console.warn("Inquiry emails are off: Brevo settings are not complete.");
+
 const app = createApp({
   checkDb: () => db.$queryRaw`SELECT 1`,
   db,
+  notify,
   logLevel: config.LOG_LEVEL,
 });
 

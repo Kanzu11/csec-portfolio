@@ -5,6 +5,8 @@ import { pinoHttp } from "pino-http";
 import type { PrismaClient } from "./generated/prisma/client.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 import { eventsRouters } from "./modules/events/events.routes.js";
+import { inquiriesRouters } from "./modules/inquiries/inquiries.routes.js";
+import type { Notify } from "./modules/inquiries/notify.js";
 import { projectsRouters } from "./modules/projects/projects.routes.js";
 import { healthRouter } from "./routes/health.js";
 
@@ -14,9 +16,10 @@ type AppOptions = {
   db?: PrismaClient;
   /** Admin routes are only mounted when an auth guard is supplied (Phase 5). */
   requireAuth?: RequestHandler;
+  notify?: Notify;
 };
 
-export function createApp({ checkDb, logLevel = "info", db, requireAuth }: AppOptions) {
+export function createApp({ checkDb, logLevel = "info", db, requireAuth, notify }: AppOptions) {
   const app = express();
   const logger = pino({
     level: logLevel,
@@ -38,6 +41,10 @@ export function createApp({ checkDb, logLevel = "info", db, requireAuth }: AppOp
     const projects = projectsRouters(db);
     app.use("/api/v1/projects", projects.publicRouter);
     if (requireAuth) app.use("/api/v1/admin/projects", requireAuth, projects.adminRouter);
+
+    const inquiries = inquiriesRouters(db, notify);
+    app.use("/api/v1/inquiries", inquiries.publicRouter);
+    if (requireAuth) app.use("/api/v1/admin/inquiries", requireAuth, inquiries.adminRouter);
   }
 
   app.use(notFound);
