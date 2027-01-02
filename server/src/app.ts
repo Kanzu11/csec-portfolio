@@ -5,11 +5,14 @@ import { pinoHttp } from "pino-http";
 import type { PrismaClient } from "./generated/prisma/client.js";
 import { checkOrigin } from "./middleware/csrf.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
+import { requireAdmin } from "./middleware/requireAdmin.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { changePasswordRouter } from "./modules/auth/change-password.routes.js";
 import { eventsRouters } from "./modules/events/events.routes.js";
 import { inquiriesRouters } from "./modules/inquiries/inquiries.routes.js";
 import type { Notify } from "./modules/inquiries/notify.js";
 import { projectsRouters } from "./modules/projects/projects.routes.js";
+import { usersRouter } from "./modules/users/users.routes.js";
 import { healthRouter } from "./routes/health.js";
 
 type AppOptions = {
@@ -43,6 +46,8 @@ export function createApp(options: AppOptions) {
 
   if (db) {
     app.use("/api/v1/auth", authRouter(db, secureCookies));
+    app.use("/api/v1/auth", changePasswordRouter(db));
+    if (requireAuth) app.use("/api/v1/admin/users", requireAuth, requireAdmin, usersRouter(db));
 
     const events = eventsRouters(db);
     app.use("/api/v1/events", events.publicRouter);
