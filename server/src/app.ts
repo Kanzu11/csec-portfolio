@@ -3,23 +3,32 @@ import helmet from "helmet";
 import { pino } from "pino";
 import { pinoHttp } from "pino-http";
 import type { PrismaClient } from "./generated/prisma/client.js";
+import { checkOrigin } from "./middleware/csrf.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
+import { requireAdmin } from "./middleware/requireAdmin.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
+import { changePasswordRouter } from "./modules/auth/change-password.routes.js";
 import { eventsRouters } from "./modules/events/events.routes.js";
 import { inquiriesRouters } from "./modules/inquiries/inquiries.routes.js";
 import type { Notify } from "./modules/inquiries/notify.js";
 import { projectsRouters } from "./modules/projects/projects.routes.js";
+import { usersRouter } from "./modules/users/users.routes.js";
 import { healthRouter } from "./routes/health.js";
 
 type AppOptions = {
   checkDb: () => Promise<unknown>;
   logLevel?: string;
   db?: PrismaClient;
-  /** Admin routes are only mounted when an auth guard is supplied (Phase 5). */
+  /** Admin routes are only mounted when an auth guard is supplied. */
   requireAuth?: RequestHandler;
   notify?: Notify;
+  allowedOrigins?: string[];
+  secureCookies?: boolean;
 };
 
-export function createApp({ checkDb, logLevel = "info", db, requireAuth, notify }: AppOptions) {
+export function createApp(options: AppOptions) {
+  const { checkDb, logLevel = "info", db, requireAuth, notify } = options;
+  const { allowedOrigins = [], secureCookies = true } = options;
   const app = express();
   const logger = pino({
     level: logLevel,
@@ -33,7 +42,13 @@ export function createApp({ checkDb, logLevel = "info", db, requireAuth, notify 
 
   app.use("/api/v1", healthRouter(checkDb));
 
+  app.use(["/api/v1/auth", "/api/v1/admin"], checkOrigin(allowedOrigins));
+
   if (db) {
+    app.use("/api/v1/auth", authRouter(db, secureCookies));
+    app.use("/api/v1/auth", changePasswordRouter(db));
+    if (requireAuth) app.use("/api/v1/admin/users", requireAuth, requireAdmin, usersRouter(db));
+
     const events = eventsRouters(db);
     app.use("/api/v1/events", events.publicRouter);
     if (requireAuth) app.use("/api/v1/admin/events", requireAuth, events.adminRouter);

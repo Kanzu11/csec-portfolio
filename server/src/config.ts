@@ -8,6 +8,10 @@ const schema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   LOG_LEVEL: z.enum(["silent", "error", "warn", "info", "debug"]).default("info"),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  APP_ORIGINS: z
+    .string()
+    .default("http://localhost:5173")
+    .transform((v) => v.split(",").map((origin) => origin.trim())),
   BREVO_API_KEY: optional(z.string()),
   NOTIFY_FROM: optional(z.email()),
   NOTIFY_TO: optional(z.email()),

@@ -1,6 +1,7 @@
 import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { createDb } from "./lib/db.js";
+import { createRequireAuth } from "./modules/auth/session.js";
 import { brevoNotifier } from "./modules/inquiries/notify.js";
 
 const config = loadConfig();
@@ -14,6 +15,9 @@ const app = createApp({
   checkDb: () => db.$queryRaw`SELECT 1`,
   db,
   notify,
+  requireAuth: createRequireAuth(db),
+  allowedOrigins: config.APP_ORIGINS,
+  secureCookies: config.NODE_ENV === "production",
   logLevel: config.LOG_LEVEL,
 });
 
