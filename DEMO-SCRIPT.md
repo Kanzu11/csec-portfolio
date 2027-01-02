@@ -6,7 +6,7 @@ A timed 3-minute walkthrough for the Portfolio Challenge submission. Keep the si
 
 On screen: Home hero (`#/`). Switch between `Algorithms`, `Campus Systems`, and `Security` in the hero panel, toggle dark/light mode once, then scroll to Impact.
 
-Say: "This is CSEC ASTU at Adama Science and Technology University. Twelve years, over 140 active builders, and five technical divisions—presented in an editorial system built with Newsreader, Inter, and IBM Plex Mono on warm cream and ink surfaces."
+Say: "This is CSEC ASTU at Adama Science and Technology University. Twelve years, over 140 active builders, and five technical divisions—presented in a clean editorial system built with Poppins and IBM Plex Mono on warm cream and ink surfaces."
 
 ## 0:25 to 0:55 — Home: story & proof
 

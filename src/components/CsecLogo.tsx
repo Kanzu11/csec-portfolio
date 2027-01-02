@@ -35,7 +35,7 @@ export default function CsecLogo({
         {/* Top row: Outlined CSEC with staggered SVG stroke-draw */}
         <g className="hero-logo-top" aria-hidden="true">
           {"CSEC".split("").map((letter, i) => {
-            const xPositions = [78, 196, 312, 424];
+            const xPositions = [78, 198, 316, 432];
             return (
               <g
                 key={`csec-${i}`}
@@ -66,9 +66,9 @@ export default function CsecLogo({
 
         {/* Thin editorial bronze divider rule */}
         <line
-          x1="22"
+          x1="20"
           y1="133"
-          x2="484"
+          x2="490"
           y2="133"
           className="hero-logo-rule"
           aria-hidden="true"
@@ -77,7 +77,7 @@ export default function CsecLogo({
         {/* Bottom row: Solid ASTU rising smoothly into lockup */}
         <g className="hero-logo-bottom" aria-hidden="true">
           {"ASTU".split("").map((letter, i) => {
-            const xPositions = [78, 196, 312, 424];
+            const xPositions = [78, 198, 316, 432];
             return (
               <text
                 key={`astu-${i}`}
