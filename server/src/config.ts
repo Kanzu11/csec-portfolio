@@ -12,6 +12,9 @@ const schema = z.object({
     .string()
     .default("http://localhost:5173")
     .transform((v) => v.split(",").map((origin) => origin.trim())),
+  CLOUDINARY_CLOUD_NAME: optional(z.string()),
+  CLOUDINARY_API_KEY: optional(z.string()),
+  CLOUDINARY_API_SECRET: optional(z.string()),
   BREVO_API_KEY: optional(z.string()),
   NOTIFY_FROM: optional(z.email()),
   NOTIFY_TO: optional(z.email()),

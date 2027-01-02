@@ -12,6 +12,8 @@ import { eventsRouters } from "./modules/events/events.routes.js";
 import { inquiriesRouters } from "./modules/inquiries/inquiries.routes.js";
 import type { Notify } from "./modules/inquiries/notify.js";
 import { projectsRouters } from "./modules/projects/projects.routes.js";
+import type { Upload } from "./modules/uploads/cloudinary.js";
+import { uploadsRouter } from "./modules/uploads/uploads.routes.js";
 import { usersRouter } from "./modules/users/users.routes.js";
 import { healthRouter } from "./routes/health.js";
 
@@ -22,12 +24,13 @@ type AppOptions = {
   /** Admin routes are only mounted when an auth guard is supplied. */
   requireAuth?: RequestHandler;
   notify?: Notify;
+  upload?: Upload;
   allowedOrigins?: string[];
   secureCookies?: boolean;
 };
 
 export function createApp(options: AppOptions) {
-  const { checkDb, logLevel = "info", db, requireAuth, notify } = options;
+  const { checkDb, logLevel = "info", db, requireAuth, notify, upload } = options;
   const { allowedOrigins = [], secureCookies = true } = options;
   const app = express();
   const logger = pino({
@@ -43,6 +46,8 @@ export function createApp(options: AppOptions) {
   app.use("/api/v1", healthRouter(checkDb));
 
   app.use(["/api/v1/auth", "/api/v1/admin"], checkOrigin(allowedOrigins));
+
+  if (requireAuth) app.use("/api/v1/admin/uploads", requireAuth, uploadsRouter(upload));
 
   if (db) {
     app.use("/api/v1/auth", authRouter(db, secureCookies));
